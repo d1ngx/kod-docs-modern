@@ -9,7 +9,8 @@ import { createTheme } from './theme.mjs';
 
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const staticMode = process.argv.includes('--static');
-const out = path.join(root, staticMode ? 'modern-docs/static-dist' : 'modern-docs/dist');
+const devOutput = process.env.DOCS_DEV_OUTPUT;
+const out = devOutput || path.join(root, staticMode ? 'modern-docs/static-dist' : 'modern-docs/dist');
 const config = JSON.parse(await readFile(path.join(root, 'modern-docs/site.config.json'), 'utf8'));
 const siteUrl = process.env.DOCS_SITE_URL ?? config.siteUrl;
 let siteOrigin = '';
@@ -153,7 +154,8 @@ docs.sort((a,b) => {
   return (ai<0?9999:ai)-(bi<0?9999:bi)||a.url.localeCompare(b.url);
 });
 const theme = createTheme({ config: {...config, staticMode}, docs, nav, escape, editLink });
-await rm(out, { recursive:true, force:true }); await mkdir(out, { recursive:true });
+if (!devOutput) await rm(out, { recursive:true, force:true });
+await mkdir(out, { recursive:true });
 await cp(path.join(root,'modern-docs/public'),path.join(out,'ui'),{recursive:true});
 await cp(path.join(root,'assets'),path.join(out,'assets'),{recursive:true});
 await cp(path.join(root,'favicon.ico'),path.join(out,'favicon.ico'));
@@ -182,7 +184,9 @@ await writeFile(path.join(out,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-
 if (!siteOrigin) console.log('未设置 DOCS_SITE_URL：sitemap.xml 不列出地址，避免发布 localhost 链接。');
 console.log(`Built ${docs.length} documents → ${path.relative(root,out)}`);
 
-await mkdir(path.join(root,'modern-docs/test-results'),{recursive:true});
-await writeFile(path.join(root,'modern-docs/test-results/publication-report.json'),JSON.stringify({published:docs.length,excluded:skipped},null,2));
+if (!devOutput) {
+  await mkdir(path.join(root,'modern-docs/test-results'),{recursive:true});
+  await writeFile(path.join(root,'modern-docs/test-results/publication-report.json'),JSON.stringify({published:docs.length,excluded:skipped},null,2));
+}
 
 if (staticMode) await cp(path.join(root,'modern-docs/DEPLOYMENT.md'),path.join(out,'DEPLOYMENT.md'));

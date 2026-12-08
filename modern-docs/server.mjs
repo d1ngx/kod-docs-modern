@@ -6,16 +6,21 @@ import { timingSafeEqual } from 'node:crypto';
 import { search } from './public/search.js';
 import { clientIP } from './client-ip.mjs';
 
-const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist');
-const documents = JSON.parse(await readFile(path.join(dir,'search-index.json'),'utf8'));
-const chunks = documents.flatMap(doc => {
-  const result=[];for(let i=0;i<doc.text.length;i+=1000) result.push({...doc,text:doc.text.slice(Math.max(0,i-150),i+1200)});return result;
-});
+async function loadSite(dir) {
+  const documents = JSON.parse(await readFile(path.join(dir,'search-index.json'),'utf8'));
+  const chunks = documents.flatMap(doc => {
+    const result=[];for(let i=0;i<doc.text.length;i+=1000) result.push({...doc,text:doc.text.slice(Math.max(0,i-150),i+1200)});return result;
+  });
+  return { dir, documents, chunks };
+}
+const dev = process.argv.includes('--dev') ? await import('./dev-preview.mjs') : null;
+const preview = dev && await dev.startPreview(loadSite);
+const production = preview ? null : await loadSite(path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist'));
 const types={'.md':'text/plain; charset=utf-8','.woff2':'font/woff2','.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.gif':'image/gif','.webp':'image/webp','.ico':'image/x-icon','.txt':'text/plain; charset=utf-8','.xml':'application/xml; charset=utf-8','.pdf':'application/pdf'};
 const limits=new Map();
 const equal=(a,b)=>{const x=Buffer.from(a),y=Buffer.from(b);return x.length===y.length&&timingSafeEqual(x,y);};
 function json(res,status,data){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(data));}
-export async function ask(question) {
+export async function ask(question, { documents, chunks } = production) {
   const ranked=search(chunks,question,24), selected=[], seen=new Map();
   for(const chunk of ranked){const n=seen.get(chunk.url)||0;if(n>=2)continue;seen.set(chunk.url,n+1);selected.push(chunk);if(selected.length>=6)break;}
   const urls=[...new Set(selected.map(c=>c.url))];
@@ -45,6 +50,16 @@ const server=http.createServer(async(req,res)=>{
   }
   try {
     const url=new URL(req.url,'http://localhost');
+    if (preview && req.method === 'GET') {
+      if (url.pathname === '/__dev/revision') { json(res, 200, preview.revision); return; }
+      if (url.pathname === '/__dev/reload.js') {
+        res.writeHead(200, { 'Content-Type': types['.js'], 'Cache-Control': 'no-store' });
+        res.end(dev.reloadScript);
+        return;
+      }
+    }
+    const site = preview?.acquire(res) ?? production;
+    const { dir, documents } = site;
     if(url.pathname==='/api/health'){json(res,200,{status:'ok',documents:documents.length,aiConfigured:!!(process.env.AI_BASE_URL&&process.env.AI_MODEL)});return;}
     if(url.pathname==='/api/ask'){
       if(req.method!=='POST'){res.setHeader('Allow','POST');json(res,405,{error:'请使用 POST 请求。'});return;}
@@ -57,7 +72,7 @@ const server=http.createServer(async(req,res)=>{
       const parts=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>12000){json(res,413,{error:'请求过大。'});return;}parts.push(chunk);}const raw=Buffer.concat(parts).toString('utf8');
       let input;try{input=JSON.parse(raw);}catch{json(res,400,{error:'JSON 格式无效。'});return;}
       if(typeof input.question!=='string'||!input.question.trim()||input.question.length>2000){json(res,400,{error:'请输入 1–2000 字的问题。'});return;}
-      try{json(res,200,await ask(input.question.trim()));}catch{json(res,502,{error:'AI 模型服务暂不可用，请管理员检查服务配置，或稍后重试。'});}return;
+      try{json(res,200,await ask(input.question.trim(), site));}catch{json(res,502,{error:'AI 模型服务暂不可用，请管理员检查服务配置，或稍后重试。'});}return;
     }
     if(!['GET','HEAD'].includes(req.method)){json(res,405,{error:'Method not allowed'});return;}
     let decoded;try{decoded=decodeURIComponent(url.pathname);}catch{json(res,400,{error:'Invalid path'});return;}
@@ -68,9 +83,15 @@ const server=http.createServer(async(req,res)=>{
       if(!url.pathname.endsWith('/')){res.writeHead(308,{Location:url.pathname+'/'+url.search});res.end();return;}
       file=path.join(file,'index.html');await stat(file);
     }}catch{file=path.join(dir,'404.html');status=404;}
-    const body=await readFile(file);res.writeHead(status,{'Content-Type':types[path.extname(file)]||'application/octet-stream','Cache-Control':'no-cache','Content-Length':body.length});res.end(req.method==='HEAD'?undefined:body);
+    const extension = path.extname(file);
+    let body = await readFile(file);
+    if (preview && extension === '.html') {
+      const script = `<script src="/__dev/reload.js?revision=${site.revision}" defer></script>`;
+      body = Buffer.from(body.toString().replace('</head>', `${script}</head>`));
+    }
+    res.writeHead(status,{'Content-Type':types[extension]||'application/octet-stream','Cache-Control':'no-cache','Content-Length':body.length});res.end(req.method==='HEAD'?undefined:body);
   }catch{json(res,500,{error:'请求处理失败。'});}
 });
 server.requestTimeout=70000;server.headersTimeout=15000;
 if((process.env.DOCS_AUTH_USER||process.env.DOCS_AUTH_PASSWORD)&&!(process.env.DOCS_AUTH_USER&&process.env.DOCS_AUTH_PASSWORD))throw Error('DOCS_AUTH_USER and DOCS_AUTH_PASSWORD must both be set');
-server.listen(process.env.PORT === undefined ? 8080 : Number(process.env.PORT),process.env.HOST||'0.0.0.0',()=>console.log(`Kod Docs: http://localhost:${server.address().port}`));
+server.listen(process.env.PORT === undefined ? 8080 : Number(process.env.PORT),process.env.HOST||(preview ? '127.0.0.1' : '0.0.0.0'),()=>console.log(`Kod Docs: http://localhost:${server.address().port}`));

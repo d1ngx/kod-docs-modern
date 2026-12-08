@@ -72,7 +72,7 @@ pnpm test
 pnpm start
 ```
 
-修改 Markdown、目录或前端后需重新执行 `pnpm build`；重启服务使 AI 检索加载新索引。`pnpm dev` 会先构建，再监听服务器文件变化；**不自动监听 Markdown 和前端资产**。
+编辑文档时运行 `pnpm dev`，打开 `http://localhost:8080`。保存 Markdown、目录配置或前端资源后，预览会重新构建并刷新浏览器，同时更新检索索引。可用 `PORT=8081 pnpm dev` 更换端口。
 
 `pnpm check` 检查全部文档正文中的本地链接和图片文件，发现缺失会返回非零状态。报告位于 `modern-docs/test-results/content-audit.json`。文件检查不验证外部站点可达性；测试不执行原文中的运维命令。
 
