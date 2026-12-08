@@ -1,4 +1,5 @@
 import { readFile, writeFile, mkdir, readdir, cp, rm } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import MarkdownIt from 'markdown-it';
@@ -33,11 +34,24 @@ export function editLink(file, settings = config) {
 const md = new MarkdownIt({ html: true, linkify: true, highlight(code, lang) {
   return lang && hljs.getLanguage(lang) ? hljs.highlight(code, { language: lang }).value : escape(code);
 }});
+md.renderer.rules.heading_open = (tokens, i, options, env, renderer) => {
+  const token = tokens[i];
+  const aliases = (token.meta?.aliases || []).map(id =>
+    `<span class="heading-alias" id="${escape(id)}" data-heading-id="${escape(token.attrGet('id'))}"></span>\n`
+  ).join('');
+  return aliases + renderer.renderToken(tokens, i, options);
+};
+md.renderer.rules.heading_close = (tokens, i, options, env, renderer) => {
+  const heading = tokens[i].meta;
+  const link = heading ? `<a class="heading-link" href="#${escape(heading.id)}" aria-label="${escape(`链接到 ${heading.title}`)}" title="章节链接"></a>` : '';
+  return link + renderer.renderToken(tokens, i, options);
+};
 function cleanLegacy(body) {
   // Remove Jekyll/Kramdown wrappers so Markdown inside HTML blocks is parsed, while keeping custom heading IDs.
   return body
     .replace(/<!--[\s\S]*?-->/g, '')
-    .replace(/^(#{1,6}[ \t]+[^\n]+?)[ \t]*\{:[ \t]*#([\w-]+)[ \t]*\}[ \t]*$/gm, '$1<!--docs-id:$2-->')
+    .replace(/^(#{1,6}[ \t]+[^\n]+?)[ \t]*\{:[ \t]*#([\w-]+)(?:[ \t]+data-alias="([\w-]+)")?[ \t]*\}[ \t]*$/gm,
+      (_, heading, id, alias) => `${heading}<!--docs-id:${id}${alias ? ':' + alias : ''}-->`)
     .replace(/\{:\s*\.important\s*\}/g, '<!--docs-important-->')
     .replace(/<\/?div\b[^>]*>/gi, '')
     .replace(/\{:[^}\n]*\}/g, '')
@@ -61,7 +75,7 @@ for (const file of sources) {
   const body = cleanLegacy(match ? raw.slice(match[0].length) : raw);
   if(!sanitize(body,{allowedTags:[],allowedAttributes:{}}).trim()) { skipped.push({file,reason:'正文为空'}); continue; }
   const url = '/' + file.replace(/index\.md$/, '').replace(/\.md$/, '/') ;
-  const toc = [], ids = new Map();
+  const toc = [], headings = [], ids = new Map(), automaticIds = new Map(), headingIds = new Set(), aliases = [];
   const tokens = md.parse(body, {});
   // Indented image lines are parsed as code. Promote image-only code blocks back to images.
   const imageOnly = /^!\[([^\]]*)\]\(([^)\s]+)\)\s*$/;
@@ -93,16 +107,22 @@ for (const file of sources) {
     if (token.type === 'heading_open') {
       let customId = '';
       for (const child of tokens[i+1].children || []) {
-        const idMatch = child.type === 'html_inline' && child.content.match(/^<!--docs-id:([\w-]+)-->$/);
+        const idMatch = child.type === 'html_inline' && child.content.match(/^<!--docs-id:([\w-]+)(?::([\w-]+))?-->$/);
         if (idMatch) {
           customId = idMatch[1];
+          if (idMatch[2]) aliases.push({ token, id: idMatch[2] });
           child.content = '';
         }
       }
       const title = (tokens[i+1].children?.filter(t => t.type === 'text' || t.type === 'code_inline').map(t => t.content).join('') || tokens[i+1].content).trim();
-      const base = customId || title.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, '').trim().replace(/\s+/g, '-') || 'section';
+      const automaticBase = title.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, '').trim().replace(/\s+/g, '-') || 'section';
+      const automaticCount = automaticIds.get(automaticBase) || 0;
+      automaticIds.set(automaticBase, automaticCount + 1);
+      const base = customId || automaticBase;
       const n = ids.get(base) || 0; ids.set(base, n+1);
       const id = base + (n ? `-${n}` : ''); token.attrSet('id', id);
+      headingIds.add(id);
+      if (customId) aliases.push({ token, id: automaticBase + (automaticCount ? `-${automaticCount}` : '') });
       // Older manuals repeat the former chapter number in every subsection.
       // Keep the original ID for inbound links, while the heading level carries the hierarchy.
       const firstText = tokens[i + 1].children?.[0];
@@ -111,7 +131,9 @@ for (const file of sources) {
         : undefined;
       if (legacyPrefix) firstText.content = firstText.content.slice(legacyPrefix.length);
       const displayTitle = legacyPrefix ? title.slice(legacyPrefix.length) : title;
-      if (['h2','h3','h4'].includes(token.tag)) toc.push({ title: displayTitle, id, level: token.tag });
+      if (['h2','h3','h4'].includes(token.tag)) {
+        headings.push({ token, close: tokens[i + 2], title: displayTitle, id });
+      }
     }
     for (const child of token.children || []) {
       for (const key of ['href', 'src']) {
@@ -130,9 +152,28 @@ for (const file of sources) {
       }
     }
   }
+  for (const { token, id } of aliases) {
+    if (headingIds.has(id)) continue;
+    (token.meta ??= { aliases: [] }).aliases.push(id);
+    headingIds.add(id);
+  }
+  for (const { token, close, title, id: previousId } of headings) {
+    let id = previousId;
+    if (!/^[\w-]+$/.test(id)) {
+      const base = 's-' + createHash('sha256').update(previousId).digest('hex').slice(0, 7);
+      id = base;
+      for (let suffix = 2; headingIds.has(id); suffix++) id = `${base}-${suffix}`;
+      headingIds.add(id);
+      token.attrSet('id', id);
+      token.meta = { aliases: [previousId] };
+    }
+    const heading = { title, id, level: token.tag };
+    toc.push(heading);
+    close.meta = heading;
+  }
   const html = sanitize(md.renderer.render(tokens, md.options, {}), {
     allowedTags: sanitize.defaults.allowedTags.concat(['img','details','summary','video','source']),
-    allowedAttributes: { ...sanitize.defaults.allowedAttributes, '*': ['id','class'], img: ['src','alt','width','height','loading'], a: ['href','title','id','name'], video:['src','controls'], source:['src','type'] },
+    allowedAttributes: { ...sanitize.defaults.allowedAttributes, '*': ['id','class'], img: ['src','alt','width','height','loading'], a: ['href','title','id','name','aria-label'], span:['data-heading-id'], video:['src','controls'], source:['src','type'] },
     allowedSchemes: ['http','https','mailto','tel'],
     transformTags: { img: sanitize.simpleTransform('img', { loading:'lazy' }) }
   });

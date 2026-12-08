@@ -6,13 +6,13 @@ keywords: 群晖, docker, dsm7, Container, compose
 
 <div id="dsm7_docker" class="tab-pane fade in active" markdown="1">
 
-### 1 安装 Docker 套件
+### 1 安装 Docker 套件 {: #install-docker data-alias="s-d79403f"}
 
 Docker 套件已更名为 `Container Manager`
 
 ![container_m](/setup/images/container_m.png){:width="800px"}
 
-### 2 准备 compose 配置
+### 2 准备 compose 配置 {: #compose-configuration data-alias="s-e6755ed"}
 
 - 打开`File Station`文件管理器，在`docker`下新建`kodbox`目录。
 - 在本地新建一个文件`db.env`,修改内容如下(为了安全，请将`your_password`替换为复杂密码):
@@ -77,7 +77,7 @@ services:
 
 ![file_s](/setup/images/file_s.png){:width="800px"}
 
-### 3 运行 kodbox 项目
+### 3 运行 kodbox 项目 {: #run-kodbox data-alias="s-f3fd614"}
 
 1. 进入`Container Manager`，打开**项目** - **新增** - **设置路径** - **选择kodbox目录** - **确定**.
 
@@ -96,7 +96,7 @@ services:
 
   ![kodbox_init](/setup/images/kodbox_init.png){:width="800px"}
 
-### 4 验证 OnlyOffice 在线编辑服务
+### 4 验证 OnlyOffice 在线编辑服务 {: #verify-onlyoffice data-alias="s-d01cf16"}
 
 登录进入网盘**插件中心**，安装**onlyoffice 插件**
 

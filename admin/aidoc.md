@@ -16,9 +16,9 @@ KodBox v1.69–v1.70.03 已将 AI 助手插件升级为**多模态创作 + 权�
 > AI 助手插件内置基础体验能力；如需接入自定义大模型、配置多模态创作接口或企业私有化向量知识库，需开通对应 **AI Pro 商业插件授权**（详见 [版本与授权对比](/start/editions/)）。
 {: .important}
 
-## 一、核心能力与 v1.70 多模态模型接入
+## 一、核心能力与 v1.70 多模态模型接入 {: #multimodal-overview data-alias="s-aab97c7"}
 
-### 1. 支持的模型模态全览（v1.70+）
+### 1. 支持的模型模态全览（v1.70+） {: #supported-modalities data-alias="s-9f925ae"}
 
 新版 AI 助手引入了统一的模型参数配置与多模态调用框架，管理员可在插件后台按能力类型统一纳管不同厂商 API（兼容 OpenAI 协议、硅基流动、阿里云百炼、火山引擎豆包及本地 Ollama/vLLM）：
 
@@ -31,7 +31,7 @@ KodBox v1.69–v1.70.03 已将 AI 助手插件升级为**多模态创作 + 权�
 | **视频生成** | 文生视频、首尾帧控制视频生成 | 配置异步任务轮询类视频模型接口与超时参数 |
 | **3D 生成** | 基于文本或参考图生成 3D 资产模型 | 配置支持 3D 生成能力的专用多模态服务商接口 |
 
-### 2. 常见模型服务商 API 适配示例
+### 2. 常见模型服务商 API 适配示例 {: #model-providers data-alias="s-fe0c8f8"}
 
 在 **后台管理 → 插件中心 → AI 助手 → 模型服务** 中新增服务商：
 
@@ -47,7 +47,7 @@ KodBox v1.69–v1.70.03 已将 AI 助手插件升级为**多模态创作 + 权�
 
 ![-Aj.png](/admin/images/ai/-Aj.png)
 
-## 二、三大检索体系对比：文件名检索 vs 全文检索 vs `aiRag` 语义检索
+## 二、三大检索体系对比：文件名检索 vs 全文检索 vs `aiRag` 语义检索 {: #search-comparison data-alias="s-e93b339"}
 
 KodBox 当前提供三层互补的文档检索能力，管理员可按团队需求与算力成本合理组合，不必盲目全开：
 
@@ -61,9 +61,9 @@ KodBox 当前提供三层互补的文档检索能力，管理员可按团队需�
 
 如需配置传统关键词全文检索，请参见 [全文搜索插件配置](/admin/docsearch/)。
 
-## 三、部署向量数据库与配置 `aiRag` 语义检索
+## 三、部署向量数据库与配置 `aiRag` 语义检索 {: #configure-semantic-search data-alias="s-51c6b06"}
 
-### 1. 部署 Milvus 单机版向量数据库
+### 1. 部署 Milvus 单机版向量数据库 {: #deploy-milvus data-alias="s-b3479b7"}
 
 向量数据库用于持久化文档切片的语义向量。以下使用官方 Compose 编排启动（也可参考 [Milvus 官方文档](https://milvus.io/docs/zh/install_standalone-docker-compose.md)）：
 
@@ -75,7 +75,7 @@ docker compose up -d
 
 正常启动后可见三个容器：`milvus-etcd`、`milvus-minio`、`milvus-standalone`（默认 API 端口 `19530`）。
 
-### 2. 添加向量/嵌入模型（Embedding）
+### 2. 添加向量/嵌入模型（Embedding） {: #configure-embeddings data-alias="s-e8214f7"}
 
 嵌入模型负责将文档正文转换为高维向量：
 
@@ -90,7 +90,7 @@ docker compose up -d
 
 ![20251209-152555-GR.png](/admin/images/ai/-GR.png)
 
-### 3. 添加图生文本模型（可选，用于图片语义检索）
+### 3. 添加图生文本模型（可选，用于图片语义检索） {: #configure-image-captioning data-alias="s-51a35e3"}
 
 若希望 AI 能通过语义检索找到网盘中的扫描件、海报、产品图：
 
@@ -102,7 +102,7 @@ docker compose up -d
 
 ![20251209-152823-an.png](/admin/images/ai/-an.png)
 
-### 4. 按顺序启用并完成 RAG 配置
+### 4. 按顺序启用并完成 RAG 配置 {: #enable-rag data-alias="s-2a428d1"}
 
 1. 在 AI 助手插件设置中开启 **启用 RAG**。
    ![20251209-152928-7s.png](/admin/images/ai/-7s.png)
@@ -115,7 +115,7 @@ docker compose up -d
 5. 保存设置，等待计划任务自动入库向量化，或点击 **立即手动更新** 触发首次索引构建。
    ![20251209-153417-BC.png](/admin/images/ai/9BC.png)
 
-## 四、验证配置是否生效（Success Check）
+## 四、验证配置是否生效（Success Check） {: #verify data-alias="s-452a161"}
 
 完成配置后，请务必同时验证**问答可用性**与**权限隔离性**：
 
@@ -123,7 +123,7 @@ docker compose up -d
 2. **多模态验证**：按已配置的多模态能力测试一次文生图或音频转写，确认接口返回正常、生成结果可保存至网盘。
 3. **权限隔离验证（v1.70.03+ 必测）**：使用**无权访问该测试目录**的普通测试账号登录，向 AI 助手提相同问题，确认系统不会召回或泄露无权限文件内容。
 
-## 相关延伸
+## 相关延伸 {: #related-guides data-alias="s-45c728c"}
 
 - 传统关键词全文检索：[全文搜索插件配置](/admin/docsearch/)
 - 权限模型详解：[组织架构与细粒度权限模型](/concepts/permissions-model/)

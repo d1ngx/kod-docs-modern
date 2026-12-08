@@ -6,13 +6,13 @@ description: 在 Windows 上用 Rufus 将 teamOS ISO 写入 U 盘（约 5–10 �
 
 <div id="setup" class="tab-pane fade in active" markdown="1">
 
-## 1 要求
+## 1 要求 {: #requirements data-alias="s-2879b64"}
 
 - 一台windows电脑，用于制作U盘启动盘
 - 下载[rufus-4.2.exe](https://static.box.kodcloud.com/plugins/rufus-4.2.exe) 工具
 - 一个空的U盘，需要格式化，大小至少8G
 
-## 2 步骤（需要时间：5-10分钟）
+## 2 步骤（需要时间：5-10分钟） {: #steps data-alias="s-1b730a1"}
 
 安装`rufus`后打开
 

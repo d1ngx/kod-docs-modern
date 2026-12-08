@@ -6,7 +6,7 @@ description: MySQL 5.7/8.0 参考配置参数（进阶调优）
 
 <div id="others" markdown="1">
 
-## MySQL
+## MySQL {: #mysql}
 
 MySQL 是关系型数据库。以下为 `/etc/my.cnf` 参考配置，最大内存占用约 6GB。参数含义和计算方法可参考 [MySQL 最大内存占用计算](https://www.mysqlcalculator.com/)。
 

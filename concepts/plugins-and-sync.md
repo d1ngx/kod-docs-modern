@@ -9,7 +9,7 @@ description: "解析 KodBox 插件扩展体系、WebDAV 服务端与外部挂载
 
 KodBox 的核心主程序保持轻量，将在线办公（OnlyOffice）、协议网关（WebDAV / Samba）、企业认证（AD/LDAP/企微/钉钉）与 AI 助手全部以**插件化**形态解耦。同时，面向桌面与移动设备提供多种访问与同步协议，理解各自边界能帮你为团队选出最稳定的多端工作流。
 
-## 一、插件体系的四大类别
+## 一、插件体系的四大类别 {: #plugin-types data-alias="s-00df9ff"}
 
 进入 **后台管理 → 插件中心**，KodBox 插件主要分为四类：
 
@@ -18,7 +18,7 @@ KodBox 的核心主程序保持轻量，将在线办公（OnlyOffice）、协议
 3. **企业认证与集成插件**：如 AD/LDAP 域认证、钉钉、企业微信、飞书同步与文档审批。
 4. **智能检索与 AI 增强插件**：如传统数据库全文检索插件（`docsearch`）与 v1.69–v1.70 升级的多模态 AI 助手与 `aiRag` 语义检索（`aidoc`）。
 
-## 二、WebDAV 的两个方向：务必先分清
+## 二、WebDAV 的两个方向：务必先分清 {: #webdav-directions data-alias="s-a4d3c72"}
 
 社区提问中最容易混淆的概念是「挂载 WebDAV」。在 KodBox 中它存在**完全相反的两个方向**：
 
@@ -29,7 +29,7 @@ KodBox 的核心主程序保持轻量，将在线办公（OnlyOffice）、协议
 
 两个方向的排错路径与限制完全不同，详细实战配置请参见 [WebDAV 服务端与外部挂载指南](/admin/webdav/)。
 
-## 三、多端客户端与同步方案如何选型
+## 三、多端客户端与同步方案如何选型 {: #choose-sync-options data-alias="s-ff1a52e"}
 
 | 方案 | 同步模式 | 适用人群与场景 | 已知边界 |
 | --- | --- | --- | --- |
@@ -38,7 +38,7 @@ KodBox 的核心主程序保持轻量，将在线办公（OnlyOffice）、协议
 | **官方移动 App（iOS / Android）** | 按需浏览 + 手机相册自动备份 | 移动办公、外勤查阅与个人相册备份 | 同样受非标端口与证书链影响 |
 | **WebDAV + RaiDrive** | 在线映射磁盘（不占本地空间） | Windows 非 80/443 端口、需要比系统自带 WebClient 更稳定挂载体验的用户 | v1.70 已修复 RaiDrive + WPS 编辑清空文件等兼容问题 |
 
-## 相关实战
+## 相关实战 {: #practical-guides data-alias="s-4470ca7"}
 
 - WebDAV 服务端与外部挂载：[WebDAV 插件连接与使用](/admin/webdav/)
 - 官方 PC 客户端与同步：[PC 客户端安装与文件同步](/user/PC/6.1/)

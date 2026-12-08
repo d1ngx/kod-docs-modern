@@ -6,15 +6,15 @@ description: 使用 U 盘安装 teamOS（基于 openEuler）的分步说明
 
 <div id="setup" class="tab-pane fade in active" markdown="1">
 
-## 1 要求
+## 1 要求 {: #requirements data-alias="s-2879b64"}
 
 - 在 BIOS 中将 U 盘设为第一启动项（BIOS 是主板固件设置界面，用于调整启动顺序）
 - 服务器使用网线连接（便于通过 DHCP 自动获取 IP 地址）
 - 安装时需连接显示器、鼠标和键盘
 
-## 2 步骤
+## 2 步骤 {: #installation data-alias="s-d6afe55"}
 
-### 2.1 初始化
+### 2.1 初始化 {: #initialize data-alias="s-48f5100"}
 
 1. 将用 Rufus 刻录好的 U 盘插入服务器，开机；
 2. 按方向键 **上** 选择第一项 `Install teamOS`，回车开始安装（选第二项会先检测环境，耗时更久）：
@@ -24,7 +24,7 @@ description: 使用 U 盘安装 teamOS（基于 openEuler）的分步说明
 
   ![选择语言](/setup/images/install2.png){:width="600px"}
 
-### 2.2 安装过程的主要设置项
+### 2.2 安装过程的主要设置项 {: #installation-settings data-alias="s-55577c3"}
 
 在 **安装信息摘要** 页面，**软件选择** 保持默认的 **最小安装** 即可，只需处理带感叹号的必设项。
 
@@ -36,7 +36,7 @@ description: 使用 U 盘安装 teamOS（基于 openEuler）的分步说明
 
   ![主要设置](/setup/images/install3.png){:width="600px"}
 
-#### 1. 安装位置
+#### 1. 安装位置 {: #installation-location data-alias="s-8c72e78"}
 
 选择一块磁盘作为系统盘。
 
@@ -57,7 +57,7 @@ description: 使用 U 盘安装 teamOS（基于 openEuler）的分步说明
 ![回收空间](/setup/images/reclaim.png)
 - 点击 **回收空间**，然后点击 **删除所有分区**，然后确认回收即可。
 
-#### 2. 网络和主机名
+#### 2. 网络和主机名 {: #network-and-hostname data-alias="s-1aa4b87"}
 
 > 提示:
 >
@@ -68,13 +68,13 @@ description: 使用 U 盘安装 teamOS（基于 openEuler）的分步说明
 
 ![net_host](/setup/images/net_host.png){:width="600px"}
 
-#### 3. Root 密码
+#### 3. Root 密码 {: #root-password data-alias="s-9795dc2"}
 
 设置 **ROOT密码**，修改全部完成如下图所示
 
 ![install4](/setup/images/install4.png){:width="600px"}
 
-### 2.3 开始安装
+### 2.3 开始安装 {: #start-installation data-alias="s-8047bc8"}
 
 点击右下角 **开始安装**，系统会自动安装 Nginx、PHP、MySQL、Redis、Docker 等可道云运行所需的依赖环境。
 
@@ -84,7 +84,7 @@ description: 使用 U 盘安装 teamOS（基于 openEuler）的分步说明
 
   ![install5](/setup/images/install6.png){:width="600px"}
 
-#### 设置固定 IP
+#### 设置固定 IP {: #static-ip data-alias="s-a2cc02c"}
 
 重启完成后，终端页面会显示服务器 IP 地址（由 DHCP 自动获取）。在浏览器访问该地址即可开始系统初始化，也可使用 PC 客户端的[发现功能](./findteamos.md)。
 

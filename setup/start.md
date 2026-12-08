@@ -6,7 +6,7 @@ description: 浏览器安装向导分步说明：环境检测、数据库配置�
 
 <div id="start" markdown="1">
 
-## 快速开始
+## 快速开始 {: #quick-start data-alias="s-334c20e"}
 
 当服务器已准备好运行环境（Linux + Nginx + MySQL + PHP，简称 LNMP），并已下载、解压 kodbox 安装包后，完成安装的最后一步是运行安装向导。具体包含以下步骤：
 
@@ -27,11 +27,11 @@ description: 浏览器安装向导分步说明：环境检测、数据库配置�
 
 当然，你可以做更多的设置来使 kodbox 服务器获得最佳性能和安全性。在以下部分中，我们将介绍重要的安装和安装后步骤。
 
-- [数据库选择](#数据库选择)
-- [修改data目录](#修改-data-目录)
-- [文件存储加密](#文件存储加密)
+- [数据库选择](#choose-database)
+- [修改data目录](#change-data-directory)
+- [文件存储加密](#file-encryption)
 
-## 数据库选择
+## 数据库选择 {: #choose-database data-alias="s-8880b2a"}
 
 `SQLite` 是内置的轻量数据库，适合个人测试；正式使用或多人场景请选 `MySQL/MariaDB`，我们推荐使用 `MySQL/MariaDB`，需要确保PHP扩展`mysqli`或者`pdo_mysql`其中一个已安装。
 
@@ -43,7 +43,7 @@ description: 浏览器安装向导分步说明：环境检测、数据库配置�
 
 然后设置所需管理员的账号和密码即可完成安装。
 
-## 修改 data 目录
+## 修改 data 目录 {: #change-data-directory data-alias="s-8fd655a"}
 
 为了安全可以考虑将 kodbox 数据目录定义在 Web 根目录之外，或者出于其他原因，比如想要把数据存储在不同的位置。
 
@@ -59,7 +59,7 @@ description: 浏览器安装向导分步说明：环境检测、数据库配置�
 
 这里的 `/data/` 可以是任意目录，需要确保 Web 服务器对此有读写权限。
 
-## 文件存储加密
+## 文件存储加密 {: #file-encryption data-alias="s-8e0a568"}
 
 可道云 kodbox 的物理文件默认存储于Web 根目录下的 `./data/files/` 目录，并且保留了原文件格式。
 

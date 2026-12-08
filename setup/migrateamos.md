@@ -6,7 +6,7 @@ description: 将 teamOS 可道云站点迁移到新机器：换盘、挂载与�
 
 <div id="migrateamos" class="tab-pane fade in active" markdown="1">
 
-## 1. 迁移说明
+## 1. 迁移说明 {: #migration-overview data-alias="s-91de40b"}
 
 可道云站点数据分两部分：数据库（用户、文件索引等）和物理文件（实际文件内容）。
 
@@ -15,7 +15,7 @@ description: 将 teamOS 可道云站点迁移到新机器：换盘、挂载与�
 
 在数据库已备份的情况下，拔出独立硬盘到其他 teamOS 系统可以恢复可道云站点。
 
-## 2. 迁移步骤
+## 2. 迁移步骤 {: #migration-steps data-alias="s-82e222e"}
 
 1. 检查备份文件是否存在，打开当前默认存储位置（通常是独立硬盘），从文件管理进入 `database/backup`能看到有当天产生的数据库备份文件夹`2026xxx`。
 

@@ -6,18 +6,18 @@ description: 在 Ubuntu 22.04 LTS 上从零安装 Nginx、PHP、MySQL 与 kodbox
 
 <div id="ubuntu" markdown="1">
 
-## 概述
+## 概述 {: #overview data-alias="s-9a377ae"}
 
 本文介绍如何在 **Ubuntu 22.04 LTS** 上部署 **kodbox**。Ubuntu 是常用的 Linux 发行版；LTS（长期支持版）意味着官方会提供较长时间的更新维护。该版本默认软件源已包含所需依赖，安装步骤相对简单。
 
-### 软件版本
+### 软件版本 {: #software-versions data-alias="s-5a24344"}
 
 - **nginx** 1.18
 - **php** 8.1（Ubuntu 22.04 软件源默认版本。该分支已停止官方支持，下面步骤按默认包编写，便于对照。生产环境请改用 PHP 8.3 或 8.4，见 [PHP 分支](/setup/environment/#php-branches)）
 - **MySQL** 8.0
 - **redis** 6.0
 
-### 安装依赖环境
+### 安装依赖环境 {: #install-dependencies data-alias="s-7ea5553"}
 
 以下命令会安装 Nginx（Web 服务器）、MySQL（数据库）、Redis（缓存）和 PHP（可道云运行环境）：
 
@@ -40,7 +40,7 @@ sudo apt install imagemagick ffmpeg
 > `sudo sed -i '/PDF/s/none/read \| write/g' /etc/ImageMagick-6/policy.xml`
 >
 
-### NGINX
+### NGINX {: #nginx}
 
 编辑 `/etc/nginx/sites-enabled/default`，调整以下关键配置：
 
@@ -72,7 +72,7 @@ location ~ [^/]\.php(/|$) {
 
 [Nginx 配置说明](/setup/nginx/)
 
-### PHP
+### PHP {: #php}
 
 以下命令调整 PHP 运行参数（如上传大小、执行时间等），以满足可道云对大文件上传的需求：
 
@@ -99,7 +99,7 @@ sed -i \
 sudo systemctl restart php8.1-fpm
 ```
 
-### MySQL
+### MySQL {: #mysql}
 
 MySQL 是关系型数据库，可道云用它存储用户、文件索引等数据。需要通过命令行创建 kodbox 使用的数据库和用户；首次访问安装向导时，可道云会自动创建数据表。
 
@@ -137,7 +137,7 @@ FLUSH PRIVILEGES;
 quit
 ```
 
-### 安装 KodBox
+### 安装 KodBox {: #install-kodbox data-alias="s-fcb0101"}
 
 下载最新版 kodbox 安装包，解压到网站根目录：
 

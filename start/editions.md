@@ -8,7 +8,7 @@ description: "清晰对比 KodBox 开源版、企业商业版与 teamOS 整机�
 
 可道云面向不同规模与交付场景提供 **KodBox 开源免费版**、**KodBox 企业/商业授权版** 以及软硬一体开箱即用的 **teamOS** 三种形态。本文档站不拆分多套容易脱节的手册，而是通过页面顶部的内联标签精确标明每项功能的版本与授权要求。
 
-## 文档内联标签说明
+## 文档内联标签说明 {: #edition-labels data-alias="s-437a753"}
 
 在阅读本文档时，页面标题下方可能出现以下四类语义标签：
 
@@ -18,7 +18,7 @@ description: "清晰对比 KodBox 开源版、企业商业版与 teamOS 整机�
 | `开源版` / `企业版` / `teamOS` | 授权范围 | 标注该能力适用的产品版本；仅标 `企业版` 的能力需商业授权或单独购买对应商业插件 |
 | `v1.70+` / `v1.70.03+` | 最低版本 | 该特性或安全修复引入的最低 KodBox 版本号，低版本用户请先参考 [版本升级指南](/operations/upgrade/) |
 
-## 三种产品形态对比
+## 三种产品形态对比 {: #edition-comparison data-alias="s-248e912"}
 
 | 能力维度 | KodBox 开源版 | KodBox 企业版 | teamOS |
 | --- | --- | --- | --- |
@@ -35,7 +35,7 @@ description: "清晰对比 KodBox 开源版、企业商业版与 teamOS 整机�
 >
 > OnlyOffice 插件自 `v2.06` 起已免费开放，配合 OnlyOffice Docs 9.4+ 社区版（已取消 20 并发连接限制），开源版用户亦可零授权成本搭建完整在线文档编辑能力，详见 [OnlyOffice 组件部署与集成](/setup/office/)。
 
-## 配置优先级说明
+## 配置优先级说明 {: #configuration-priority data-alias="s-071ad9c"}
 
 在运维 KodBox 时，部分参数同时存在于环境变量、PHP 配置文件与管理后台界面中。排查配置不生效时，请按以下覆盖顺序核对：
 
@@ -43,7 +43,7 @@ description: "清晰对比 KodBox 开源版、企业商业版与 teamOS 整机�
 2. **`config/setting_user.php` 用户自定义文件**：用于覆写数据库连接、缓存驱动（Redis/File）、全文检索开关等底层系统参数，升级程序时不会被覆盖。
 3. **容器环境变量（Docker `MYSQL_*` / `REDIS_*` / `PUID` / `PGID`）**：主要在容器首次初始化及进程启动阶段注入运行环境与属主权限。
 
-## 相关延伸
+## 相关延伸 {: #related-guides data-alias="s-45c728c"}
 
 - 开始部署前必读：[1. 规划部署](/setup/planning/)
 - 了解企业授权激活步骤：[1.3 授权激活与企业形象自定义](/admin/1.3/)

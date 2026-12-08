@@ -6,11 +6,11 @@ description: 数据导入插件说明：将服务器上已有文件目录批量�
 
 <div id="stoimport" class="tab-pane fade in active" markdown="1">
 
-## 环境要求
+## 环境要求 {: #requirements data-alias="s-6dd21bd"}
 
 无特殊要求。
 
-## 插件介绍
+## 插件介绍 {: #plugin-overview data-alias="s-70e7a32"}
 
 该插件通过扫描磁盘或对象存储中的已有文件，自动建立索引映射，将文件快速导入到网盘中显示和管理，**不会移动或修改原始文件**。
 
@@ -24,7 +24,7 @@ description: 数据导入插件说明：将服务器上已有文件目录批量�
 {: .important}
 
 
-## 配置说明
+## 配置说明 {: #configure-plugin data-alias="s-c1490c5"}
 
 按以下步骤操作：
 

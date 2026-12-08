@@ -7,7 +7,7 @@ redirect_from:
   - /reference/plugin-sdk/
 ---
 
-## 部署与运维参考
+## 部署与运维参考 {: #deployment-and-operations data-alias="s-c7ae303"}
 
 | 参考文档 | 面向对象 | 核心内容 |
 | --- | --- | --- |
@@ -15,7 +15,7 @@ redirect_from:
 | [大文件上传与服务端调优](/reference/performance-tuning/) | 运维 / 架构师 | 1 GB+ 大文件上传全链路参数核对表、ZIP 压缩 24 GB 默认上限 |
 | [版本更新日志归档（v1.69–v1.70.x）](/reference/changelog/) | 全体管理员与用户 | 按主版本归档的核心新特性、安全补丁（如 PHP 8.5.12 / 2FA 限流）与兼容性变更 |
 
-## 官方开发文档
+## 官方开发文档 {: #developer-docs data-alias="s-6d7b4a0"}
 
 KodBox 请查阅 v2 开发文档。
 

@@ -6,7 +6,7 @@ description: teamOS 首次配置：管理员账号、手动创建 RAID/单盘存
 
 <div id="setup" class="tab-pane fade in active" markdown="1">
 
-## 1 概述
+## 1 概述 {: #overview data-alias="s-ae35408"}
 
 > 注意:
 >
@@ -25,13 +25,13 @@ description: teamOS 首次配置：管理员账号、手动创建 RAID/单盘存
 
 首次访问服务器 IP 地址，即可设置 KodBox 管理员账号和密码。
 
-## 2 设置管理员账号
+## 2 设置管理员账号 {: #admin-account data-alias="s-0306043"}
 
 使用服务器 `IP`地址在浏览器访问可道云，或者是 `http://kod.local/` (kod是主机名)访问，会出现系统安装界面。在这里设置可道云管理员账号密码，点击“确定”保存，然后就可以登录了。
 
 > 在系统安装界面填写管理员账号和密码并保存，即可进入可道云。
 
-## 3 设置默认存储
+## 3 设置默认存储 {: #default-storage data-alias="s-3c046c2"}
 
 登录后会看到一个弹窗，提示 **为了您的数据安全，请指定默认存储位置到非系统盘！**，需要完成以下步骤：
 
@@ -43,7 +43,7 @@ description: teamOS 首次配置：管理员账号、手动创建 RAID/单盘存
 
 用户可根据硬盘数量，选择单盘存储池或 RAID 存储池（多盘冗余阵列）。
 
-### 创建单磁盘存储池
+### 创建单磁盘存储池 {: #single-disk-pool data-alias="s-0924ed3"}
 
 1. 选中其他一块磁盘进入
 
@@ -69,7 +69,7 @@ description: teamOS 首次配置：管理员账号、手动创建 RAID/单盘存
 
 ![storage_info](../images/storage_info.png){:width="800px"}
 
-### 创建 RAID 存储池
+### 创建 RAID 存储池 {: #raid-pool data-alias="s-ed34bf6"}
 
 > **提示**
 >
@@ -107,7 +107,7 @@ description: teamOS 首次配置：管理员账号、手动创建 RAID/单盘存
 
 ![raid_info2](../images/raid_info2.png){:width="650px"}
 
-### 设置默认存储
+### 设置默认存储 {: #set-default-storage data-alias="s-9ea588d"}
 
 存储池添加后并不会被使用，还需要将其设为默认。
 
@@ -119,7 +119,7 @@ description: teamOS 首次配置：管理员账号、手动创建 RAID/单盘存
 
 ![storage_default](../images/storage_default.png){:width="650px"}
 
-## 4 设置固定 IP
+## 4 设置固定 IP {: #static-ip data-alias="s-217c089"}
 
 1. 进入 **服务器管理**，打开 **网络管理** 页面，可以看到正在使用的网口；
 
@@ -148,7 +148,7 @@ description: teamOS 首次配置：管理员账号、手动创建 RAID/单盘存
 > 请确认修改无误再进行保存，如果IP相关设置不对，可能无法在浏览器访问网页。
 {: .important}
 
-## 5 激活企业版授权
+## 5 激活企业版授权 {: #activate-enterprise data-alias="s-a130846"}
 
 > **提示**
 >

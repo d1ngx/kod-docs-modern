@@ -17,7 +17,7 @@ description: 钉钉插件的安装与配置说明，实现通讯录同步和扫�
 
 <div id="dingtalk" class="tab-pane fade in active" markdown="1">
 
-## 钉钉集成功能概述
+## 钉钉集成功能概述 {: #overview data-alias="s-2226264"}
 
 1. **用户数据集成**：将钉钉用户同步到可道云
 2. **部门数据集成**：将钉钉部门结构同步到可道云
@@ -28,9 +28,9 @@ description: 钉钉插件的安装与配置说明，实现通讯录同步和扫�
 
 ![ding_des](../images/ding_des.png){:width="800px"}
 
-## 对接流程
+## 对接流程 {: #setup data-alias="s-040ffdb"}
 
-### 1. 插件中心安装插件
+### 1. 插件中心安装插件 {: #install-plugin data-alias="s-66b0982"}
 
 管理员登录后，进入**插件中心**，安装「钉钉同步」插件。在插件配置界面需填写以下 6 个参数：
 
@@ -45,7 +45,7 @@ description: 钉钉插件的安装与配置说明，实现通讯录同步和扫�
 
 以下步骤说明如何获取这些参数。
 
-### 2. 企业应用 CorpId
+### 2. 企业应用 CorpId {: #corp-id data-alias="s-eb9d04c"}
 
 如尚未注册钉钉，请前往 [钉钉官网注册](https://oa.dingtalk.com/)。
 
@@ -53,7 +53,7 @@ description: 钉钉插件的安装与配置说明，实现通讯录同步和扫�
 
 ![ding_corpId](../images/ding_corpId.png)
 
-### 3. H5 微应用
+### 3. H5 微应用 {: #h5-micro-app data-alias="s-4a5f85d"}
 
 > **注意：**
 >
@@ -95,7 +95,7 @@ description: 钉钉插件的安装与配置说明，实现通讯录同步和扫�
 
     ![ding_panel](../images/ding_panel.png){:width="800px"}
 
-### 4. 扫码登录
+### 4. 扫码登录 {: #qr-login data-alias="s-5a048f8"}
 
 进入旧版工作台：
 
@@ -112,7 +112,7 @@ description: 钉钉插件的安装与配置说明，实现通讯录同步和扫�
 
 ![ding_login](../images/ding_login.png){:width="800px"}
 
-### 5. 同步方式
+### 5. 同步方式 {: #sync-methods data-alias="s-7d6dff9"}
 
 可道云提供两种通讯录同步方式：
 
@@ -130,7 +130,7 @@ description: 钉钉插件的安装与配置说明，实现通讯录同步和扫�
 > 定时拉取为全量覆盖，可能存在同步延迟，且会增加服务器压力，一般不如实时推送及时。
 >
 
-### 6. 配置插件
+### 6. 配置插件 {: #configure-plugin data-alias="s-f779193"}
 
 将以上参数填入可道云钉钉插件配置，点击【应用】保存。若选择【实时推送】，保存前需先完成回调地址注册。
 

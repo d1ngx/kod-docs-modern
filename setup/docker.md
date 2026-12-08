@@ -11,9 +11,9 @@ description: "用 Docker Compose 在 Linux 上部署 KodBox（含 MariaDB、Redi
 
 <div id="docker" class="tab-pane fade in active" markdown="1">
 
-## [安装 Docker](https://docs.docker.com/engine/install/)
+## [安装 Docker](https://docs.docker.com/engine/install/) {: #install-docker data-alias="s-c6842ae"}
 
-### 1. 安装环境
+### 1. 安装环境 {: #requirements data-alias="s-983cac6"}
 
 Docker 是一种容器化平台，可以把可道云及其依赖（数据库、Redis 等）打包成独立容器运行，互不干扰。请先安装并启动 Docker 服务；较新版本的 Docker 会自动附带 `docker-compose-plugin`（用于编排多个容器）。
 
@@ -41,7 +41,7 @@ docker-compose      running(3)          /kodbox/docker-compose.yaml
 > - `curl -SL https://github.com/docker/compose/releases/download/v2.32.1/docker-compose-linux-x86_64 -o /usr/local/bin/docker-compose`
 > - `chmod +x /usr/local/bin/docker-compose`
 
-### 2. HTTP 方式快速启动
+### 2. HTTP 方式快速启动 {: #quick-start-http data-alias="s-68c11aa"}
 
 以下步骤通过 HTTP（非加密）访问可道云，适合内网测试或后续再配置 HTTPS。
 
@@ -202,11 +202,11 @@ docker compose up -d
 
 根据`docker-compose.yml`文件中配置的映射端口，访问 [安装向导](./start.md) 进行系统初始化。
 
-### 3. 配置 HTTPS 证书
+### 3. 配置 HTTPS 证书 {: #https-certificates data-alias="s-ac6e374"}
 
 HTTPS 会对传输内容加密，生产环境建议启用。以下提供两种方式。
 
-#### 方式一：宿主机 Nginx 反向代理
+#### 方式一：宿主机 Nginx 反向代理 {: #nginx-proxy data-alias="s-93bfacf"}
 
 Nginx 是常用的 Web 服务器；反向代理指由 Nginx 接收外部 HTTPS 请求，再转发给 Docker 容器内的 HTTP 服务。
 
@@ -249,7 +249,7 @@ server {
 }
 ```
 
-#### 方式二：将证书挂载到容器
+#### 方式二：将证书挂载到容器 {: #mount-certificates data-alias="s-876c866"}
 
 SSL 证书用于启用 HTTPS 加密访问。创建一个证书目录，把下载的 Nginx 版 SSL 证书放入其中：
 
@@ -312,9 +312,9 @@ services:
 
 然后进入项目目录，执行`docker compose up -d`命令启动
 
-### 4.其他问题
+### 4.其他问题 {: #advanced-setup data-alias="s-a667a3e"}
 
-#### 自定义容器网络及 IP 段
+#### 自定义容器网络及 IP 段 {: #custom-network data-alias="s-066b29f"}
 
 参考[provide-static-ip-to-docker-containers-via-docker-compose](https://stackoverflow.com/questions/39493490)
 
@@ -373,7 +373,7 @@ networks:
          gateway: 10.5.0.1
 ```
 
-#### 挂载 NFS 存储卷
+#### 挂载 NFS 存储卷 {: #nfs-volume data-alias="s-af3d49e"}
 
 > 提示：
 >
@@ -426,7 +426,7 @@ volumes:
       device: ":/path/to-dir"
 ```
 
-#### 挂载 CIFS 存储卷（SMB）
+#### 挂载 CIFS 存储卷（SMB） {: #smb-volume data-alias="s-4cb54ec"}
 
 参考[docker_compose_cifs_mounts](https://docs.unmanic.app/docs/advanced/docker_compose_cifs_mounts/)
 ```bash
@@ -491,7 +491,7 @@ volumes:
       o: "username=<USERNAME>,password=<PASSWORD>,uid=100,gid=101"
 ```
 
-#### 龙芯环境部署
+#### 龙芯环境部署 {: #loongson data-alias="s-925d261"}
 
 > 注意：
 >

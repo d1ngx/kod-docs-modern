@@ -6,7 +6,7 @@ description: 安装可道云所需的 PHP、Nginx、MySQL 等软件版本与 PHP
 
 <div id="environment" markdown="1">
 
-## 概述
+## 概述 {: #overview data-alias="s-9a377ae"}
 
 可道云 KodBox 是一款由 PHP 语言开发的 Web 应用，可在经典的 LNMP 架构（Linux + Nginx + MySQL/MariaDB + PHP）下部署。
 
@@ -23,7 +23,7 @@ description: 安装可道云所需的 PHP、Nginx、MySQL 等软件版本与 PHP
 
 若希望更自动化的安装方式，可参考[使用宝塔面板搭建可道云网盘示例](./bt.md)。
 
-### 软件环境要求
+### 软件环境要求 {: #software-requirements data-alias="s-20a7248"}
 
 - 数据库：MySQL 5.7+ / **MySQL 8.0+** (推荐) / MariaDB 10.2+
 - Web服务器软件: Apache2.4+ / **Nginx1.18+** (推荐)  + `php-fpm`
@@ -48,7 +48,7 @@ PHP 按主版本分支发布安全更新。补丁号会持续增加，下表为�
 - 已经跑在 **PHP 8.2** 或 **8.3** 上的站点保持当前分支，跟进该分支的安全更新即可。
 - **PHP 8.1、8.0 和 7.x** 已停止官方支持，不再获得安全补丁。Ubuntu 22.04 默认的 8.1、宝塔示例里的 8.0、CentOS 7 示例里的 7.4 都属于这一范围，只适合按原步骤对照，生产环境请换到 8.3 或 8.4。
 
-### 依赖的 PHP 扩展
+### 依赖的 PHP 扩展 {: #php-extensions data-alias="s-fc2498f"}
 
 本节列出了所有必需和可选的 PHP 模块。有关模块的更多信息，请参阅 [PHP 手册](https://php.net/manual/en/extensions.php)。你的 Linux 发行版应该包含所有必需模块的软件包。可以通过键入 `php -m | grep -i <module_name>` 来检查模块的存在。如果有返回结果，则说明该模块存在。
 

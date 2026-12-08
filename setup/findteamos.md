@@ -6,15 +6,15 @@ description: 安装 teamOS 后，用 PC 客户端或手机 App 在局域网内�
 
 <div id="setup" class="tab-pane fade in active" markdown="1">
 
-## 1 使用要求
+## 1 使用要求 {: #requirements data-alias="s-ee8716a"}
 
 - 系统镜像：teamOS-22.03.e13.iso 或以上
 - PC 客户端：0.5.4 或以上，[下载地址](https://kodcloud.com/download/)
 - 手机 App：最新版本，[下载地址](https://kodcloud.com/download/)
 
-## 2 发现步骤
+## 2 发现步骤 {: #discovery-steps data-alias="s-edc9a09"}
 
-### 2.1 PC 端发现
+### 2.1 PC 端发现 {: #discover-on-pc data-alias="s-01d2529"}
 
 > 提示：
 >
@@ -32,7 +32,7 @@ description: 安装 teamOS 后，用 PC 客户端或手机 App 在局域网内�
 
 ![pcinit1](/setup/images/pcinit1.png){:width="600px"}
 
-### 2.2 手机端发现
+### 2.2 手机端发现 {: #discover-on-mobile data-alias="s-54a2ab9"}
 
 1. 同样打开手机端,点击**发现站点**（或者切换站点后进入）
 

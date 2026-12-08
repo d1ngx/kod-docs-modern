@@ -6,7 +6,7 @@ description: Redis 缓存切换、PSD 预览与 ImageMagick 编译说明
 
 <div id="others" markdown="1">
 
-## Redis
+## Redis {: #redis}
 
 Redis 是内存数据库，常用作缓存以加速可道云读写。若安装时未配置 Redis，可在可道云后台 **服务器管理** 中进行「缓存切换」：
 
@@ -31,7 +31,7 @@ $config['cache']['redis']['auth'] = 'password';
 
 修改后需重启 Redis 服务：`systemctl restart redis`
 
-## PSD 预览
+## PSD 预览 {: #psd-preview data-alias="s-8d3b278"}
 
 KodBox 支持 PSD、AI 等设计文件的在线预览，以及 PDF、视频文件的封面缩略图生成。
 

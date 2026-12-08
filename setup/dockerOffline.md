@@ -6,14 +6,14 @@ description: 无公网环境下导入 Docker 镜像并部署 kodbox
 
 <div id="docker" class="tab-pane fade in active" markdown="1">
 
-## 环境需求
+## 环境需求 {: #requirements data-alias="s-231f260"}
 
 离线部署指目标服务器无法访问公网，需要先在能联网的机器上准备好安装包和镜像，再拷贝到离线环境安装。
 
 - **服务器 A**（离线）：需要部署可道云的目标机器
 - **服务器 B**（联网）：已安装 Docker，用于下载安装包和拉取镜像
 
-### 离线安装 Docker
+### 离线安装 Docker {: #install-docker-offline data-alias="s-7d3502f"}
 
 Docker 是容器运行平台。请先从 [Docker 官网下载页面](https://download.docker.com/linux/centos/7/x86_64/stable/Packages/) 下载 RPM 安装包，以下以 CentOS 7 为例。
 分别下载最新版本的：
@@ -56,7 +56,7 @@ docker -v
 Docker version 20.10.19, build d85ef84
 ```
 
-### 导入镜像
+### 导入镜像 {: #import-images data-alias="s-84350d8"}
 
 在能联网、已安装 Docker 的服务器 B 上拉取镜像，并导出为 tar 包（便于拷贝到离线环境）：
 
@@ -79,7 +79,7 @@ docker load -i mariadb.tar
 
 导入完成后，执行 `docker images` 应能看到 `kodbox`、`redis` 和 `mariadb` 三个镜像。
 
-### HTTP 方式快速启动
+### HTTP 方式快速启动 {: #quick-start-http data-alias="s-08c3f28"}
 
 > 注意
 >

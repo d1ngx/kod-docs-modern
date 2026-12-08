@@ -6,11 +6,11 @@ description: 全文搜索插件的配置说明，支持对 PDF、Office 等文�
 
 <div id="docsearch" class="tab-pane fade in active" markdown="1">
 
-## 环境要求
+## 环境要求 {: #requirements data-alias="s-6dd21bd"}
 
 - 本节仅适用于单独购买该插件的企业用户。免费用户请忽略本环节。
 
-## 插件介绍
+## 插件介绍 {: #plugin-overview data-alias="s-70e7a32"}
 
 在网盘文件管理页面搜索时，勾选**更多 → 文件内容**，默认只能搜索 txt 等纯文本文件的内容。若需要对 PDF、Office 等格式的文件内容进行搜索，需安装本插件。
 
@@ -22,7 +22,7 @@ description: 全文搜索插件的配置说明，支持对 PDF、Office 等文�
 {: .important}
 
 
-## 配置说明
+## 配置说明 {: #configure-plugin data-alias="s-c1490c5"}
 
 按以下步骤完成配置：
 

@@ -4,20 +4,20 @@ keywords: 企业网盘
 description: TeamStation 定制硬件产品快速上手指南：初始化、控制面板与常见问题
 ---
 
-## 1 手册适用
+## 1 手册适用 {: #manual-scope data-alias="s-be2b77e"}
 
-### 1.1 适用对象
+### 1.1 适用对象 {: #audience data-alias="s-f41502c"}
 
 - 本手册面向购买了可道云 **TeamStation 定制硬件**（D8/S1/S2 等型号）的用户。
 - 内容涵盖首次开机初始化、控制面板日常操作，以及常见问题的排查方法。
 
-### 1.2 版本及更新
+### 1.2 版本及更新 {: #versions-and-updates data-alias="s-52589e1"}
 
 | 手册版本 | 适用系统版本 |更新日期 |更新内容
 | --- | --- |--- |--- |
 | v1.34 | teamstation D8/S1/S2 | 2022年9月30日 | 优化部分内容 |
 
-## 2 初始化速览
+## 2 初始化速览 {: #initialization data-alias="s-6c19c6e"}
 
 首次开机后，只需完成以下两步，网盘即可正常使用：
 

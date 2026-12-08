@@ -6,16 +6,16 @@ description: 双机高可用方案：MySQL 主从复制 + NFS 共享站点目录
 
 <div id="mysqlrep" markdown="1">
 
-## 需求和实现逻辑
+## 需求和实现逻辑 {: #requirements-and-design data-alias="s-f078d9a"}
 
 本文面向有运维经验的用户，介绍双机高可用方案：
 
 - 在 A、B 两台机器上配置 MySQL 主从复制（主库写入、从库同步，实现数据库冗余）
 - 两台机器同时部署可道云，站点目录通过 NFS（网络文件系统）共享挂载，保证文件一致
 
-### 一 环境准备
+### 一 环境准备 {: #environment data-alias="s-00b2002"}
 
-#### 1. 节点规划
+#### 1. 节点规划 {: #plan-nodes data-alias="s-9c4fce5"}
 
 - 主节点（Master）: IP 192.168.xx.10（示例，需替换为实际IP）
 - 备节点（Backup）: IP 192.168.xx.11（示例）
@@ -59,7 +59,7 @@ chronyc sources -v  # 应显示服务端IP为同步源
 timedatectl         # 确认已同步
 ```
 
-#### 2. 修改主机名（可选）
+#### 2. 修改主机名（可选） {: #change-hostnames data-alias="s-b01a1f2"}
 
 ```bash
 
@@ -70,9 +70,9 @@ hostnamectl set-hostname master
 hostnamectl set-hostname backup
 ```
 
-### 二 NFS 共享目录挂载
+### 二 NFS 共享目录挂载 {: #nfs-share data-alias="s-d509221"}
 
-#### NFS 服务端
+#### NFS 服务端 {: #nfs-server data-alias="s-fe4def8"}
 
 ```bash
 
@@ -96,7 +96,7 @@ firewall-cmd --permanent --add-service=mountd
 firewall-cmd --reload
 ```
 
-#### NFS 客户端
+#### NFS 客户端 {: #nfs-client data-alias="s-d43b2f5"}
 
 ```bash
 yum install nfs-utils rpcbind
@@ -114,7 +114,7 @@ umount /var/www/html
 mount -a
 ```
 
-### 三 MySQL 主从同步
+### 三 MySQL 主从同步 {: #mysql-replication data-alias="s-2ba6758"}
 
 > 提示：
 >
@@ -148,7 +148,7 @@ relay_log = relay-bin
 read_only = 1
 ```
 
-#### 1. 主库操作：创建复制账号
+#### 1. 主库操作：创建复制账号 {: #create-replication-user data-alias="s-941ff63"}
 
 ```sql
 -- 创建用于复制的用户
@@ -165,7 +165,7 @@ SHOW MASTER STATUS;
 -- +------------------+----------+--------------+------------------+
 ```
 
-#### 2. 从库操作：配置主从连接
+#### 2. 从库操作：配置主从连接 {: #configure-replica data-alias="s-f86dd14"}
 
 ```sql
 -- 设置主库信息（替换 MASTER_HOST 为 master 的IP）
@@ -188,7 +188,7 @@ SHOW SLAVE STATUS\G
 -- reset slave;
 ```
 
-#### 3. 验证主从同步
+#### 3. 验证主从同步 {: #verify-replication data-alias="s-a0227f0"}
 
 - 在主库创建测试数据,在从库查询数据。
 - 故障排查命令
@@ -202,7 +202,7 @@ mysql -uroot -pmaster_root_password -e "SHOW BINARY LOGS;"
 mysql -uroot -pslave_root_password -e "SHOW SLAVE STATUS\G" | grep "Last_IO_Error\|Last_SQL_Error"
 ```
 
-#### 4. 配置到 kodbox
+#### 4. 配置到 kodbox {: #configure-kodbox data-alias="s-fed661a"}
 
 > 注意：
 >

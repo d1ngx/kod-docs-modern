@@ -6,7 +6,7 @@ description: Nginx 参考配置与 PHP 对接说明（进阶调优）
 
 <div id="nginx" markdown="1">
 
-## NGINX
+## NGINX {: #nginx}
 
 Nginx 是 Web 服务器，负责接收浏览器请求并转发给 PHP 处理。以下为 `/etc/nginx/nginx.conf` 参考配置（可根据服务器规格调整）：
 

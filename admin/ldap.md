@@ -12,7 +12,7 @@ description: AD 域插件的安装与配置说明，实现域账户统一认证�
 
 <div id="ldap" class="tab-pane fade in active" markdown="1">
 
-## 功能说明
+## 功能说明 {: #features data-alias="s-af49b4b"}
 
 AD 域（Active Directory，微软的企业目录服务）插件可将域中的用户和部门同步到可道云，并统一走域服务器进行登录认证。
 
@@ -29,7 +29,7 @@ AD 域（Active Directory，微软的企业目录服务）插件可将域中的�
 > - 支持清除全部同步数据（保留管理员和根部门），以及手动触发同步。
 >
 
-## 名词解释
+## 名词解释 {: #terminology data-alias="s-eb60464"}
 
 - **是否同步组织架构**：关闭后只同步用户，不同步部门（用户默认归属根部门）
 - **允许账号昵称重复**：AD 域中可能存在同名用户；关闭此项后，同名账号将无法同步
@@ -39,11 +39,11 @@ AD 域（Active Directory，微软的企业目录服务）插件可将域中的�
   - 关闭：仅做标记，管理员可在【用户与部门管理 → 待处理账号】中手动处理
 - **同步指定排除**：按名称排除不需要同步的部门或用户，多个用英文逗号分隔。若某用户的所有归属部门都在排除范围内，该用户也不会被同步
 
-## 插件截图
+## 插件截图 {: #screenshots data-alias="s-3b2dc30"}
 
 ![ad_des](../images/ad_des.png){:width="800px"}
 
-### 1. 服务器配置
+### 1. 服务器配置 {: #server-settings data-alias="s-61b55c9"}
 
 > **提示：**
 >
@@ -64,11 +64,11 @@ AD 域（Active Directory，微软的企业目录服务）插件可将域中的�
 
 ![ad_server](../images/ad_server.png){:width="600px"}
 
-### 2. 同步设置
+### 2. 同步设置 {: #sync-settings data-alias="s-5ceb69a"}
 
 ![ad_sync](../images/ad_sync.png){:width="600px"}
 
-### 3. 其他
+### 3. 其他 {: #other-settings data-alias="s-54b87d1"}
 
 > **注意：**
 >

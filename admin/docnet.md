@@ -6,11 +6,11 @@ description: 内网穿透插件说明：通过 frp 为内网部署的可道云�
 
 <div id="docnet" class="tab-pane fade in active" markdown="1">
 
-### 概述
+### 概述 {: #overview data-alias="s-9a377ae"}
 
 内网穿透插件采用 frp 转发方案，通过 `kodview.com` 作为中转服务器，为每台可道云节点分配一个二级域名，外部用户可通过该域名访问内网部署的网盘。
 
-### 配置插件
+### 配置插件 {: #configure-plugin data-alias="s-6fafde7"}
 
 管理员登录后，点击左下角头像进入**后台管理**。
 

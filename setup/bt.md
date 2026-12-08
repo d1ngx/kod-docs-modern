@@ -6,7 +6,7 @@ description: 通过宝塔面板一键部署 kodbox，含 LNMP 环境、Redis 缓
 
 <div id="bt" class="tab-pane fade in active" markdown="1">
 
-## 安装宝塔面板
+## 安装宝塔面板 {: #install-bt-panel data-alias="s-bab8ebe"}
 
 宝塔面板是 Linux 服务器可视化运维工具，可一键安装 Nginx、MySQL、PHP 等环境。安装方式请[参考宝塔官网](https://www.bt.cn/new/download.html)。
 
@@ -21,7 +21,7 @@ description: 通过宝塔面板一键部署 kodbox，含 LNMP 环境、Redis 缓
 - **MySQL** 8.0
 - **redis** 7.0
 
-### 1.安装 KodBox
+### 1.安装 KodBox {: #install-kodbox data-alias="s-74a8609"}
 
 1. 安装步骤
     - 打开宝塔面板的应用商店
@@ -41,7 +41,7 @@ description: 通过宝塔面板一键部署 kodbox，含 LNMP 环境、Redis 缓
 
 ![部署完成](/setup/images/2/3.png){:width="600px"}
 
-### 2.Redis 缓存切换
+### 2.Redis 缓存切换 {: #switch-to-redis data-alias="s-6c26047"}
 
 1. 在应用商店确认redis已安装
 
@@ -55,7 +55,7 @@ description: 通过宝塔面板一键部署 kodbox，含 LNMP 环境、Redis 缓
 
     ![redis缓存切换](/setup/images/2/5.png){:width="750px"}
 
-### 3.其他设置
+### 3.其他设置 {: #other-settings data-alias="s-994b829"}
 
 1. 调整PHP参数
     - php.ini

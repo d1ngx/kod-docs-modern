@@ -9,7 +9,7 @@ description: "部署 KodBox 前的关键架构决策：横向对比部署形态�
 
 在执行任何安装命令前，请先花 3 分钟完成架构规划。合理的部署形态、数据库引擎与缓存选型，能直接避免日后出现 `database is locked` 锁库报错、迁移困难和性能瓶颈。
 
-## 一、部署形态横向对比
+## 一、部署形态横向对比 {: #deployment-comparison data-alias="s-653212f"}
 
 根据你的服务器条件与运维习惯，选择最契合的一种部署形态：
 
@@ -20,7 +20,7 @@ description: "部署 KodBox 前的关键架构决策：横向对比部署形态�
 | **隔离与排错** | 依赖不污染宿主机，支持内网互联 OnlyOffice | 适合已有独立 MySQL/Redis 集群的场景 | 适合无 Linux 基础的企业专机 | 适合复用既有 Web 面板与主机 |
 | **推荐场景** | 90% 以上的 Linux 服务器、VPS、群晖/铁威马/Unraid NAS | 已有外部云数据库（RDS）的环境 | 独立物理机 / 裸金属 NAS | 已有成熟宝塔/LNMP 运维体系 |
 
-## 二、官方推荐生产技术栈
+## 二、官方推荐生产技术栈 {: #production-stack data-alias="s-2f87721"}
 
 - **应用运行环境**：PHP 8.1 及以上（传统环境优先 **PHP 8.4** 或 **PHP 8.3**；容器部署直接使用最新官方镜像，例如 `kodcloud/kodbox:1.70.03` 已内置含安全修复的 **PHP 8.5.12**）。
 - **数据库（必选生产级）**：**MySQL 5.7+ / 8.0+** 或 **MariaDB 10.6+ / LTS**，且强烈建议配置 `--transaction-isolation=READ-COMMITTED`。
@@ -30,12 +30,12 @@ description: "部署 KodBox 前的关键架构决策：横向对比部署形态�
 >
 > SQLite 采用单文件库级写锁，**仅适合单人临时试用**。个人 NAS 或团队用户一旦在默认 SQLite 环境下并发上传包含大量文件的目录，或同时运行缩略图/定时任务，极易触发 **`database is locked`** 锁库报错，导致上传中断、任务卡死甚至数据状态不一致。正式部署请务必选择 **MySQL / MariaDB**，若已误用 SQLite 遇到锁库，请参考 [告警与报错字典：database is locked](/operations/error-dictionary/#database-is-locked)。
 
-### 为什么强烈建议开启 Redis 缓存？
+### 为什么强烈建议开启 Redis 缓存？ {: #redis-caching data-alias="s-416385d"}
 
 - 未配置 Redis 时，KodBox 会退化为本地文件缓存（写入 `data/temp`），高并发会话与高频文件元数据查询会带来大量磁盘小文件 I/O，在机械硬盘 NAS 上尤为明显。
 - 启用 Redis 后，会话锁、分片上传状态、权限缓存与缩略图队列响应显著加快，且支持多实例扩展。
 
-## 三、存储策略前置决策
+## 三、存储策略前置决策 {: #storage-planning data-alias="s-6921632"}
 
 部署前务必先确定文件的存放方式，切勿在导入 TB 级数据后再临时返工：
 
@@ -45,7 +45,7 @@ description: "部署 KodBox 前的关键架构决策：横向对比部署形态�
 
 深入理解底层权衡请阅读：[虚拟文件系统与存储托管原理](/concepts/storage-architecture/)。
 
-## 四、硬件与资源规划参考
+## 四、硬件与资源规划参考 {: #hardware-sizing data-alias="s-b5d5cf5"}
 
 | 规模等级 | 并发活跃用户 | 建议 CPU / 内存 | 关键组件资源预算 |
 | --- | --- | --- | --- |
@@ -55,7 +55,7 @@ description: "部署 KodBox 前的关键架构决策：横向对比部署形态�
 
 - **系统盘容量预警**：切勿把站点目录 `data/files` 或数据库与极小的系统根分区放在一起。系统盘写满会导致数据库与 PHP 无法写入临时文件而直接崩溃（紧急抢救方案见 [系统盘爆满紧急数据抢救](/operations/backup-migration/#disk-full-rescue)）。
 
-## 验证规划是否完备（Success Check）
+## 验证规划是否完备（Success Check） {: #verify-plan data-alias="s-a928960"}
 
 在进入下一步安装前，请逐项勾选确认：
 
@@ -64,7 +64,7 @@ description: "部署 KodBox 前的关键架构决策：横向对比部署形态�
 - 已明确是否需要同时规划 HTTPS 域名、OnlyOffice 在线编辑或对象存储 Bucket。
 - 已规划好网络端口放行范围（可对照 [网络端口与反向代理总表](/reference/ports-and-proxy/)）。
 
-## 下一步
+## 下一步 {: #next-steps data-alias="s-acfc4e7"}
 
 - Linux 容器标准部署：[Docker Compose 部署示例](/setup/docker/)
 - 群晖 / 铁威马 / Unraid NAS 部署：[Docker 与 NAS 宿主机权限指南](/setup/nas-permissions/)

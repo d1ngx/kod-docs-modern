@@ -6,7 +6,7 @@ description: 在爱快路由器 Docker 中部署 kodbox 的图文步骤
 
 <div id="setup" class="tab-pane fade in active" markdown="1">
 
-### 1 部署准备
+### 1 部署准备 {: #preparation data-alias="s-777300f"}
 
 - 在爱快路由器中安装 Docker 插件（Docker 是容器运行平台，用于隔离运行 kodbox、数据库等服务）
 
@@ -15,7 +15,7 @@ description: 在爱快路由器 Docker 中部署 kodbox 的图文步骤
 
  ![设置docker效果图](/setup/images/4.2.1-2.png){:width="800px"}
 
-### 2 正式部署
+### 2 正式部署 {: #deployment data-alias="s-86a6828"}
 
 - 打开Docker-镜像管理-添加，搜索kodbox，选择kodcloud/kodbox最新版本下载。以同样方式搜索mariadb、redis，分别下载（相近版本即可）mariadb:10.6.0、redis:alpine3.13，然后查看docker-镜像管理，确认3个镜像都下载完成。
 
@@ -29,13 +29,13 @@ description: 在爱快路由器 Docker 中部署 kodbox 的图文步骤
 ![自定义设置效果图](/setup/images/4.2.2-4.png){:width="800px"}
 - 下面开始运行容器，在Docker-容器列表-分别添加
 
-### 3 运行 redis
+### 3 运行 redis {: #run-redis data-alias="s-76b4aae"}
 
 自定义容器名、内存，镜像文件选择刚才下载的redis，网络接口选择刚才设置的，勾选开机自启；然后保存
 
 ![设置redis效果图](/setup/images/4.2.2-5.png){:width="800px"}
 
-### 4 运行 mariadb
+### 4 运行 mariadb {: #run-mariadb data-alias="s-e050d5d"}
 
 自定义容器名、内存，镜像文件选择刚才下载的mariadb,勾选开机自启
 
@@ -44,7 +44,7 @@ description: 在爱快路由器 Docker 中部署 kodbox 的图文步骤
 
 ![设置mariadb效果图](/setup/images/4.2.2-6.png){:width="800px"}
 
-### 5 运行 kodbox
+### 5 运行 kodbox {: #run-kodbox data-alias="s-fe203ae"}
 
 自定义容器名、内存，镜像文件选择刚才下载的kodbox,勾选开机自启
 

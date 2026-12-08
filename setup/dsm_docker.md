@@ -6,31 +6,31 @@ keywords: 群晖, Docker
 
 <div id="dsm_docker" class="tab-pane fade in active" markdown="1">
 
-### 1 安装 Docker
+### 1 安装 Docker {: #install-docker data-alias="s-d4b1f3f"}
 
 ![图片介绍](/setup/images/4.1.1-1.png){:width="800px"}
 
-### 2 拉取 kodbox 镜像
+### 2 拉取 kodbox 镜像 {: #pull-kodbox-image data-alias="s-db80154"}
 
 打开Docker-注册表，搜索kodbox, 选择`kodcloud/kodbox` 最新版本
 
 ![图片介绍](/setup/images/4.1.2-1.png){:width="800px"}
 
-### 3 拉取数据库镜像
+### 3 拉取数据库镜像 {: #pull-database-image data-alias="s-fdd60fe"}
 
 以同样方式搜索mariadb、redis, 分别下载`mariadb:10.5.5`、`redis:alpine3.12`，然后查看Docker-映像，等待下载完成。
 
 ![图片介绍](/setup/images/4.1.3-1.png){:width="800px"}
 
-### 4 运行容器
+### 4 运行容器 {: #run-containers data-alias="s-b0a597b"}
 
-#### 运行 redis
+#### 运行 redis {: #run-redis data-alias="s-0d99f8c"}
 
 进入Docker-映像，双击redis, 在高级设置中勾选启用自动重新启动;然后应用保存，继续下一步-应用-完成运行’
 
 ![图片介绍](/setup/images/4.1.4-1.png){:width="800px"}
 
-#### 运行 mariadb
+#### 运行 mariadb {: #run-mariadb data-alias="s-a0da39a"}
 
 进入Docker-映像，双击mariadb
 
@@ -43,7 +43,7 @@ keywords: 群晖, Docker
 
 ![图片介绍](/setup/images/4.1.4-3.png){:width="800px"}
 
-#### 运行 kodbox
+#### 运行 kodbox {: #run-kodbox data-alias="s-4ac0297"}
 
 进入Docker-映像，双击kodbox
 
@@ -68,7 +68,7 @@ keywords: 群晖, Docker
 
 ![图片介绍](/setup/images/4.1.4-7.png){:width="800px"}
 
-### 5 可道云初始化
+### 5 可道云初始化 {: #initialize-kodbox data-alias="s-2cc2f88"}
 
 打开网页，输入群晖地址后面加88端口，开始配置kodbox
 

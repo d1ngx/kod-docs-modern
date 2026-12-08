@@ -6,7 +6,7 @@ description: PHP 与 php-fpm 参数调优（上传大文件、并发进程）
 
 <div id="php" markdown="1">
 
-## PHP
+## PHP {: #php}
 
 PHP 是可道云的运行语言。以下配置用于优化上传体验和并发处理能力。
 

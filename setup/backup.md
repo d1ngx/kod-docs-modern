@@ -6,7 +6,7 @@ description: 可道云网站文件与 MySQL 数据库的备份与恢复方法
 
 <div id="backup" class="tab-pane fade in active" markdown="1">
 
-## 一 数据备份
+## 一 数据备份 {: #backup data-alias="s-2a7c9c4"}
 
 > **提示:**
 >
@@ -20,7 +20,7 @@ description: 可道云网站文件与 MySQL 数据库的备份与恢复方法
 2. MySQL数据库备份
     - 逻辑备份：导出sql是最快的备份方式。
 
-### 1. 网站文件备份（磁盘上的实际文件）
+### 1. 网站文件备份（磁盘上的实际文件） {: #backup-files data-alias="s-68bd958"}
 
 `Rsync` 是`Linux/Unix`系统中最常用的远程/本地复制和同步文件夹的命令，在`windows`上也有基于`Rsync`实现的[cwRsync](https://itefix.net/cwrsync-client).
 
@@ -30,7 +30,7 @@ description: 可道云网站文件与 MySQL 数据库的备份与恢复方法
 - 这里使用ssh的方式同步，假设服务器连接地址为`root@172.28.10.10`
 - 假设可道云网盘站点目录位于服务器上`/var/www/html`
 
-#### 1.1 备份到 Linux
+#### 1.1 备份到 Linux {: #backup-to-linux data-alias="s-81e09be"}
 
 登录Linux备份服务器，也需要安装rsync, 然后执行同步命令，将服务器站点目录同步到本地`/backup/`:
 
@@ -39,7 +39,7 @@ mkdir /backup/
 rsync -av root@172.28.10.10:/var/www/html /backup/
 ```
 
-#### 1.2 备份到 Windows
+#### 1.2 备份到 Windows {: #backup-to-windows data-alias="s-cf2b84a"}
 
 1. 下载[cwrsync_6.2.7_x64_free.zip](https://itefix.net/dl/free-software/cwrsync_6.2.7_x64_free.zip), 解压并拷贝到目录 `C:\cwrsync`
 2. 打开powershell窗口，执行rsync同步命令
@@ -49,9 +49,9 @@ rsync -av root@172.28.10.10:/var/www/html /backup/
   c:\cwrsync\bin\rsync.exe -e 'c:\cwrsync\bin\ssh.exe' -av root@172.28.10.10:/var/www/html /cygdrive/d/backup/
   ```
 
-### 2. MySQL 数据库备份
+### 2. MySQL 数据库备份 {: #backup-mysql data-alias="s-b299e20"}
 
-#### 2.1 逻辑备份
+#### 2.1 逻辑备份 {: #logical-backup data-alias="s-06a8f7f"}
 
 > **提示:**
 >
@@ -70,11 +70,11 @@ mysqldump 是 MySQL自带的备份工具。
 mysqldump --single-transaction -h [server] -u [username] -p[password] [db_name] > kodbox_sqlbkp_`date +%Y%m%d`.bak
 ```
 
-## 二 数据恢复
+## 二 数据恢复 {: #restore data-alias="s-70c95aa"}
 
 数据恢复时，要求有 **网站文件备份（磁盘上的实际文件）** 和 **MySQL数据库备份** , 缺一不可。
 
-### 1. 物理数据恢复
+### 1. 物理数据恢复 {: #restore-files data-alias="s-5e7e563"}
 
 物理数据默认位于站点下`./data/files`目录，所以在恢复站点时，将站点目录的备份文件移动到`Web根目录` (`在Nginx中设置的root目录`)即可。
 
@@ -82,7 +82,7 @@ mysqldump --single-transaction -h [server] -u [username] -p[password] [db_name] 
 >
 > 此时若不导入数据库，直接访问站点时会报错**数据库连接异常**
 
-### 2. MySQL 数据库恢复
+### 2. MySQL 数据库恢复 {: #restore-mysql data-alias="s-c9e0c24"}
 
 假设目前已经有了:
 

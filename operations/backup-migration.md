@@ -9,7 +9,7 @@ description: "防误操作的 KodBox 备份与迁移标准化 SOP：强调文件
 
 本 SOP 旨在彻底杜绝迁移或灾难恢复后出现「数据库记录存在但文件打不开」「密码正确却报鉴权失败」或「站点无权写入」等事故。无论采用哪种迁移方式，都必须严格遵守**物理文件与数据库双重一致性原则**。
 
-## 黄金原则：物理文件 + 数据库双重一致性备份
+## 黄金原则：物理文件 + 数据库双重一致性备份 {: #consistent-backups data-alias="s-c0e30b6"}
 
 KodBox 采用「数据库元数据 + 物理文件实体」分离架构（详见 [虚拟文件系统与存储托管原理](/concepts/storage-architecture/)）。**只备份 `data/files` 不备份数据库，或只导出 SQL 不备份文件，恢复后都会导致严重损坏或文件无法打开！**
 
@@ -27,7 +27,7 @@ KodBox 采用「数据库元数据 + 物理文件实体」分离架构（详见 
 
 ---
 
-## 场景一：从旧版 KodExplorer 迁移至 KodBox
+## 场景一：从旧版 KodExplorer 迁移至 KodBox {: #migrate-from-kodexplorer data-alias="s-e74f7b7"}
 
 由于 KodExplorer 直接按原始目录存放文件、无数据库表结构，而 KodBox 需要入库建立元数据索引，**不能直接覆盖安装**。标准流程如下：
 
@@ -38,7 +38,7 @@ KodBox 采用「数据库元数据 + 物理文件实体」分离架构（详见 
 
 ---
 
-## 场景二：跨服务器或跨形态迁移（如宝塔面板迁至 Docker / teamOS）
+## 场景二：跨服务器或跨形态迁移（如宝塔面板迁至 Docker / teamOS） {: #cross-server-migration data-alias="s-5f728be"}
 
 将已有 KodBox 从宝塔面板/传统 LNMP 迁移至 Docker Compose 或 teamOS 时，按以下五步执行：
 
@@ -75,7 +75,7 @@ KodBox 采用「数据库元数据 + 物理文件实体」分离架构（详见 
 
 ---
 
-## 恢复验收三项必检动作（Success Check）
+## 恢复验收三项必检动作（Success Check） {: #verify-restore data-alias="s-e2b5217"}
 
 每次备份恢复或迁移完成后，必须按顺序完成以下三项验收，全部通过方可对外开放访问：
 
@@ -92,9 +92,9 @@ KodBox 采用「数据库元数据 + 物理文件实体」分离架构（详见 
    - 登录网页端成功上传、预览并删除一个测试文件，检查历史旧文件也能正常下载。
 3. **第三方插件（尤其是 OnlyOffice 令牌）重连验证**：
    - 迁移或重装后，进入 **后台管理 → 插件中心**，重新测试 **OnlyOffice**、**对象存储**、**WebDAV** 与 **AI 助手 / Milvus** 连通性。
-   - 若 OnlyOffice 提示「文档安全令牌的格式不正确」，请按 [OnlyOffice JWT 重置步骤](/setup/office/#提示文档安全令牌的格式不正确) 重新对齐密钥。
+   - 若 OnlyOffice 提示「文档安全令牌的格式不正确」，请按 [OnlyOffice JWT 重置步骤](/setup/office/#invalid-security-token) 重新对齐密钥。
 
-## 相关延伸
+## 相关延伸 {: #related-guides data-alias="s-45c728c"}
 
 - 传统备份命令详述：[可道云数据备份和恢复](/setup/backup/)
 - 容器权限修复：[Docker 与 NAS 宿主机目录权限指南](/setup/nas-permissions/)

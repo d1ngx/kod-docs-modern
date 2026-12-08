@@ -6,7 +6,7 @@ description: teamOS 首次配置：管理员账号、一键构建存储空间、
 
 <div id="setup" class="tab-pane fade in active" markdown="1">
 
-## 1 概述
+## 1 概述 {: #overview data-alias="s-ae35408"}
 
 > **注意**：
 >
@@ -26,13 +26,13 @@ description: teamOS 首次配置：管理员账号、一键构建存储空间、
 
 首次访问服务器 `IP` 地址可以设置 KodBox 的管理员账号和密码。
 
-## 2 设置管理员账号
+## 2 设置管理员账号 {: #admin-account data-alias="s-0306043"}
 
 使用服务器 `IP` 地址在浏览器访问可道云，或者是 `http://kod.local/`（kod 是主机名）访问，会出现系统安装界面。在这里设置可道云管理员账号密码，点击「确定」保存，然后就可以登录了。
 
 ![设置管理员](/setup/images/set_admin.png){:width="600px"}
 
-## 3 设置默认存储
+## 3 设置默认存储 {: #default-storage data-alias="s-3c046c2"}
 
 > **提示**：
 >
@@ -47,7 +47,7 @@ description: teamOS 首次配置：管理员账号、一键构建存储空间、
 
 ![disk_mgr](../images/disk_mgr1.png){:width="800px"}
 
-### 一键构建存储空间
+### 一键构建存储空间 {: #create-storage data-alias="s-72fc8dc"}
 
 > **提示**：
 >
@@ -76,7 +76,7 @@ description: teamOS 首次配置：管理员账号、一键构建存储空间、
 
 ![raid_warn](../images/raid_warn.png){:width="800px"}
 
-### 设置默认存储
+### 设置默认存储 {: #set-default-storage data-alias="s-9ea588d"}
 
 存储池添加后并不会被使用，还需要将其设为默认。
 
@@ -88,7 +88,7 @@ description: teamOS 首次配置：管理员账号、一键构建存储空间、
 
 ![storage_default](../images/storage_default.png){:width="450px"}
 
-## 4 设置固定 IP
+## 4 设置固定 IP {: #static-ip data-alias="s-217c089"}
 
 1. 进入 **服务器管理**，打开 **网络管理** 页面，可以看到正在使用的网口；
 

@@ -119,7 +119,17 @@ $('[data-copy-markdown]')?.addEventListener('click',async event=>{
   catch{button.querySelector('span').textContent='复制失败，请查看 Markdown';}
 });
 const tocLinks=$$('.toc a');
-if(tocLinks.length)tocLinks[0].classList.add('active');
+function shortenHeadingHash() {
+  let id;
+  try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+  const alias = document.getElementById(id);
+  if (!alias?.classList.contains('heading-alias')) return;
+  const headingId = alias.dataset.headingId;
+  if (headingId) history.replaceState(history.state, '', '#' + encodeURIComponent(headingId));
+}
+shortenHeadingHash();
+window.addEventListener('hashchange', shortenHeadingHash);
+$$('.toc a:first-of-type').forEach(link=>link.classList.add('active'));
 const observer=new IntersectionObserver(entries=>{
   for(const entry of entries){if(!entry.isIntersecting)continue;tocLinks.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id));}
 },{rootMargin:'-80px 0px -65% 0px'});$$('article h2,article h3,article h4').forEach(heading=>observer.observe(heading));

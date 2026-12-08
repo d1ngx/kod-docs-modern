@@ -65,3 +65,21 @@ test('Diátaxis metadata badges, custom heading IDs and error-string retrieval w
     assert.ok(index.some(d => d.section === section), `Missing section: ${section}`);
   }
 });
+
+test('section links and both contents menus use the short ID while the previous URL still resolves',async()=>{
+  for (const output of ['dist', 'static-dist']) {
+    const html = await readFile(new URL(`../${output}/admin/weixin/index.html`, import.meta.url), 'utf8');
+    assert.match(html, /<span class="heading-alias" id="对接流程" data-heading-id="setup"><\/span>\s*<h2 id="setup">对接流程<a class="heading-link" href="#setup"/);
+    assert.match(html, /<details class="mobile-toc"><summary>本页目录<\/summary><nav class="toc"[^>]*>[^]*?<a class="h2" href="#setup"/);
+    assert.match(html, /<aside class="on-this-page"[^>]*>[^]*?<a class="h2" href="#setup"/);
+    assert.match(html, /<h3 id="update-notes">7\. 更新说明<a class="heading-link" href="#update-notes"/);
+    assert.match(html, /<a href="#update-notes">第 7 节 更新说明<\/a>/);
+    const start = await readFile(new URL(`../${output}/start/index.html`, import.meta.url), 'utf8');
+    assert.match(start, /id="按角色快速进入文档" data-heading-id="roles"><\/span>\s*<h2 id="roles">按角色快速进入文档<a class="heading-link" href="#roles"/);
+    const plugins = await readFile(new URL(`../${output}/admin/5.1/index.html`, import.meta.url), 'utf8');
+    assert.match(plugins, /id="s-7521c50" data-heading-id="developer-tools"/);
+    assert.match(plugins, /<h2 id="developer-tools">开发者工具<a class="heading-link" href="#developer-tools"/);
+  }
+  const html = await readFile(new URL('../dist/user/PC/windows-troubleshooting/index.html', import.meta.url), 'utf8');
+  assert.doesNotMatch(html, /class="mobile-toc"/);
+});

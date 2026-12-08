@@ -9,12 +9,12 @@ description: "Samba 局域网共享插件的安装与配置说明（含 v1.70 �
 
 <div id="samba" class="tab-pane fade in active" markdown="1">
 
-## 环境要求
+## 环境要求 {: #requirements data-alias="s-6dd21bd"}
 
 - 此 Samba 插件主要面向基于 openEuler 的 TeamOS 系统（默认已包含）。
 - **v1.70 行为变更**：Samba 插件已将原有的全局回收站重构为**各共享目录内独立的 `.recycle` 回收站目录**，避免不同共享目录权限交叉与误清理。
 
-## 插件介绍
+## 插件介绍 {: #plugin-overview data-alias="s-70e7a32"}
 
 Samba（也称 SMB/CIFS）是一种局域网文件共享协议。启用后，局域网内的电脑、手机、电视等设备可以直接访问共享目录中的文件。
 
@@ -26,7 +26,7 @@ Samba（也称 SMB/CIFS）是一种局域网文件共享协议。启用后，局
 {: .important}
 
 
-## 配置说明
+## 配置说明 {: #configure-plugin data-alias="s-c1490c5"}
 
 按以下步骤完成配置：
 

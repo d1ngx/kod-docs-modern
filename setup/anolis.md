@@ -4,11 +4,11 @@ keywords: Anolis OS, 龙蜥
 description: 在 Anolis OS 8.8 上从零安装 Nginx、PHP、MySQL 与 kodbox 的分步教程
 ---
 
-### 概述
+### 概述 {: #overview data-alias="s-9a377ae"}
 
 Anolis OS 8 是 OpenAnolis 社区推出的完全开源、中立、开放的发行版。 [了解更多](https://openanolis.cn/anolisos)
 
-#### 查看系统版本
+#### 查看系统版本 {: #system-version data-alias="s-dc27e3f"}
 
 ```bash
 cat /etc/os-release
@@ -28,14 +28,14 @@ ANSI_COLOR="0;31"
 HOME_URL="https://openanolis.cn/"
 ```
 
-### 软件版本
+### 软件版本 {: #software-versions data-alias="s-5a24344"}
 
 - **nginx** 1.22
 - **php** 8.0
 - **MySQL** 8.0
 - **redis** 6.0
 
-### 安装依赖环境
+### 安装依赖环境 {: #install-dependencies data-alias="s-7ea5553"}
 
 安装基础依赖环境
 
@@ -60,7 +60,7 @@ systemctl start nginx php-fpm mysqld redis
 > 2. 修改`gpgcheck=0`
 > 3. `dnf install ffmpeg --enablerepo=Plus`
 
-### NGINX
+### NGINX {: #nginx}
 
 `/etc/nginx/nginx.conf`需要注意的配置
 
@@ -92,7 +92,7 @@ location ~ [^/]\.php(/|$) {
 
 [Nginx 配置说明](/setup/nginx/)
 
-### PHP
+### PHP {: #php}
 
 配置参数调整
 
@@ -123,7 +123,7 @@ sed -i \
 systemctl restart php-fpm
 ```
 
-### MySQL
+### MySQL {: #mysql}
 
 这里需要使用 MySQL 命令行界面创建`KodBox`所使用的数据库用户和数据库。首次登录时，`KodBox`将创建数据库表。
 
@@ -142,7 +142,7 @@ GRANT ALL PRIVILEGES ON kodbox.* TO 'username'@'localhost';
 FLUSH PRIVILEGES;
 ```
 
-### Redis
+### Redis {: #redis}
 
 系统默认未包含 php-redis 扩展（用于连接 Redis 缓存），需手动编译安装：
 
@@ -168,7 +168,7 @@ echo "extension=redis.so" > /etc/php.d/20-redis.ini
 systemctl restart php-fpm
 ```
 
-#### 安装 KodBox
+#### 安装 KodBox {: #install-kodbox data-alias="s-fcb0101"}
 
 下载最新版 kodbox 安装包，解压到网站根目录：
 

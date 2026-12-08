@@ -6,7 +6,7 @@ description: 如何将其他系统的现有数据导入到可道云
 
 <div id="migratokod" class="tab-pane fade in active" markdown="1">
 
-## 1. 迁移说明
+## 1. 迁移说明 {: #migration-overview data-alias="s-91de40b"}
 
 可道云 KodBox 存储数据的目录通常为站点下 `data/files` 目录，可道云会对相同文件去重（秒传），服务器上的实际存放方式与网页文件夹结构不同，因此不能通过「直接拷贝文件到 data 目录」完成迁移，需按本文步骤操作。
 
@@ -20,9 +20,9 @@ description: 如何将其他系统的现有数据导入到可道云
 1. 通过 `rsync` 命令同步，将 **服务器 A** 的文件同步到 **服务器 B**；
 2. 在网页登录可道云管理员账号，将 **服务器 B** 的本地文件剪切到可道云。
 
-## 2. Rsync 目录同步
+## 2. Rsync 目录同步 {: #rsync-directories data-alias="s-319b402"}
 
-### 迁移 Linux 数据到可道云服务器
+### 迁移 Linux 数据到可道云服务器 {: #migrate-linux data-alias="s-f3e5d65"}
 
 > **提示**：
 >
@@ -41,7 +41,7 @@ rsync -avP /data/* --chown=nginx:nginx root@192.168.1.101:/data
 
 ![rsync_linux](../images/rsync_linux.png){:width="500px"}
 
-### 迁移 Windows 数据到可道云服务器
+### 迁移 Windows 数据到可道云服务器 {: #migrate-windows data-alias="s-1dfd6eb"}
 
 > **提示**：
 >
@@ -62,7 +62,7 @@ rsync -avP /data/* --chown=nginx:nginx root@192.168.1.101:/data
 
 ![rsync_win](../images/rsync_win.png){:width="900px"}
 
-### 迁移 NAS 数据到可道云服务器
+### 迁移 NAS 数据到可道云服务器 {: #migrate-nas data-alias="s-88ae2ff"}
 
 > **提示**：
 >
@@ -83,7 +83,7 @@ sudo rsync -avP /volume1/web/data/* --chown=nginx:nginx root@192.168.1.101:/data
 
 ![rsync_nas](../images/rsync_nas.png){:width="600px"}
 
-## 3. 将服务器本地文件写入可道云
+## 3. 将服务器本地文件写入可道云 {: #import-local-files data-alias="s-9cdf267"}
 
 当前所有数据已经迁移到可道云服务器的 `/data` 目录，要让网页能读写这些文件，需将目录所有者改为 nginx（可道云 Web 服务运行用户）。
 
@@ -106,7 +106,7 @@ chmod -R 755 /data/
 
 ![getask](../images/getask.png){:width="600px"}
 
-## 4. 迁移 TB 级数据说明
+## 4. 迁移 TB 级数据说明 {: #large-migrations data-alias="s-6d6e484"}
 
 > **提示**：
 >

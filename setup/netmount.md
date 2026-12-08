@@ -6,7 +6,7 @@ description: 将 NFS/SMB 网络共享目录挂载到可道云服务器并添加�
 
 <div id="netmount" class="tab-pane fade in active" markdown="1">
 
-## 概述
+## 概述 {: #overview data-alias="s-9a377ae"}
 
 通过**网络共享协议**，可以将其他服务器的数据目录**挂载**到可道云服务器，当成本地存储使用，常见协议有 `NFS/SMB`。
 
@@ -15,7 +15,7 @@ description: 将 NFS/SMB 网络共享目录挂载到可道云服务器并添加�
 - **服务器 A**：原服务器 `192.168.1.100`，上面有待共享数据，操作系统可以是 `Linux/Windows/NAS`。
 - **服务器 B**：可道云服务器 `192.168.1.101`，已按官网教程完成可道云部署，操作系统默认是 `Linux`。
 
-## 挂载 NFS 目录到可道云
+## 挂载 NFS 目录到可道云 {: #mount-nfs data-alias="s-f878b89"}
 
 **服务器 A**：如果是 `Linux` 操作系统，推荐使用 NFS 协议共享，可以[参考其他教程](https://blog.csdn.net/Duke147/article/details/87810417)部署 NFS 服务端。
 
@@ -67,7 +67,7 @@ umount /data && mount -a
 
 服务器物理路径只有管理员可见，但可以通过内部协作分享的方式分享给其他用户。
 
-### teamOS 系统快捷挂载 NFS
+### teamOS 系统快捷挂载 NFS {: #mount-nfs-on-teamos data-alias="s-235d3dd"}
 
 假设服务端共享目录设置为：
 
@@ -91,7 +91,7 @@ umount /data && mount -a
 
 ![nfs_box](../images/nfs2.png){:width="800px"}
 
-### 挂载 Synology NAS 的 NFS 共享
+### 挂载 Synology NAS 的 NFS 共享 {: #mount-synology-nfs data-alias="s-216770a"}
 
 在 `Synology NAS` 上共享 NFS 目录，需要进入「控制面板 → 共享文件夹」，对指定存储空间右键「编辑 → NFS 权限」：
 
@@ -110,7 +110,7 @@ mount -o nolock 192.168.1.231:/volume1/web /data
 
 挂载后，浏览器里只有可道云管理员可见，但可以通过内部协作分享的方式分享给其他用户。
 
-## 挂载 SMB 目录到可道云
+## 挂载 SMB 目录到可道云 {: #mount-smb data-alias="s-2b5aa2b"}
 
 `SMB` 作为 Windows 自带的网络传输协议，主要用于局域网资源共享。
 

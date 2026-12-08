@@ -9,12 +9,12 @@ description: "生产级 Nginx 与 Nginx Proxy Manager 反向代理配置模板�
 
 本指南提供可直接复制的 Nginx 与 Nginx Proxy Manager（NPM）反向代理配置，系统解决可道云启用 HTTPS、家宽运营商封锁 80/443 端口改用非标准端口（如 `4433`、`8443`）以及套用 CDN 后的登录、上传与真实 IP 识别问题。
 
-## 前置条件
+## 前置条件 {: #prerequisites data-alias="s-03c2827"}
 
 - KodBox 已通过 Docker（例如监听 `127.0.0.1:8080`）或传统 LNMP 正常运行。
 - 已准备好有效 SSL 证书（强烈建议使用 Let's Encrypt 或商业 CA 签发的**完整证书链 fullchain**，避免自签名证书导致移动端/桌面端校验证书失败）。
 
-## 1. 标准 HTTPS 反向代理配置（Nginx）
+## 1. 标准 HTTPS 反向代理配置（Nginx） {: #nginx-https-proxy data-alias="s-60ecc2d"}
 
 将以下配置保存为 `/etc/nginx/conf.d/kodbox.conf`（按需修改 `server_name`、证书路径与后端端口）。配置已同步放行大文件上传与 WebDAV 协议请求：
 
@@ -61,11 +61,11 @@ server {
 }
 ```
 
-## 2. 根目录与二级目录的 `try_files` 伪静态规则（非反代 / 直接 PHP-FPM）
+## 2. 根目录与二级目录的 `try_files` 伪静态规则（非反代 / 直接 PHP-FPM） {: #php-routing data-alias="s-efb999d"}
 
 当直接使用宿主机 Nginx + PHP-FPM 运行 KodBox（而非反向代理 Docker）时，正确配置 `try_files` 伪静态可确保外链、分享与 WebDAV 路由正常解析：
 
-### 根目录部署
+### 根目录部署 {: #root-deployment data-alias="s-ffb6e7a"}
 
 ```nginx
 location / {
@@ -73,7 +73,7 @@ location / {
 }
 ```
 
-### 二级目录部署（例如 `/kodbox/`）
+### 二级目录部署（例如 `/kodbox/`） {: #subdirectory-deployment data-alias="s-337fd48"}
 
 ```nginx
 location /kodbox/ {
@@ -109,7 +109,7 @@ location /kodbox/ {
 4. **Windows 原生 WebDAV 端口限制**：
    - Windows 自带 WebClient 对非 80/443 端口及 HTTP 协议限制较多。非标端口用户挂载 WebDAV 时请务必启用 HTTPS，或直接使用 RaiDrive（详见 [WebDAV 插件连接与使用](/admin/webdav/)）。
 
-## 4. 套用 CDN / 多层反代后获取客户端真实 IP
+## 4. 套用 CDN / 多层反代后获取客户端真实 IP {: #real-client-ip data-alias="s-7db9a2c"}
 
 当站点前方套用了 Cloudflare、阿里云 CDN 或企业 WAF 时，KodBox 后台登录日志与登录管控若全显示 CDN 节点 IP 或 `172.x.x.x`，请在 Nginx 层配置可信上游网段还原真实客户端 IP：
 
@@ -127,7 +127,7 @@ real_ip_recursive on;
 
 同时确保 KodBox 所在反向代理将还原后的 `$remote_addr` 通过 `proxy_set_header X-Real-IP $remote_addr;` 传递给容器，避免客户端伪造请求头绕过 [登录管控 IP 规则](/admin/6/)。
 
-## 5. 验证配置是否生效（Success Check）
+## 5. 验证配置是否生效（Success Check） {: #verify data-alias="s-f867ebd"}
 
 1. **检查 Nginx 语法并重载**：
    ```bash
@@ -137,7 +137,7 @@ real_ip_recursive on;
 3. **验证客户端登录与真实 IP**：使用 KodBox PC 客户端或手机 APP 输入完整地址（含 `https://` 与非标端口）成功登录；进入 **后台管理 → 登录日志**，确认记录的 IP 为你的公网/局域网真实 IP 而非 `127.0.0.1` 或 CDN 节点 IP。
 4. **验证大文件分片上传**：上传一个 ≥ 500 MB 文件确认不会触发 `413 Request Entity Too Large` 或 `504 Gateway Timeout`。
 
-## 相关延伸
+## 相关延伸 {: #related-guides data-alias="s-45c728c"}
 
 - 参数核对：[大文件上传全链路参数核对与性能调优](/reference/performance-tuning/)
 - 端口总表：[网络端口与反向代理配置总表](/reference/ports-and-proxy/)

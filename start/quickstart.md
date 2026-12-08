@@ -13,7 +13,7 @@ description: "沿着唯一推荐的 Docker Compose 路径，5 分钟内启动包
 >
 > 完成本页体验后，请继续阅读 [1. 规划部署](/setup/planning/)、[HTTPS 反向代理与非标准端口](/setup/reverse-proxy/) 与 [数据备份与迁移 SOP](/operations/backup-migration/)，补齐 HTTPS 证书、宿主机权限与备份策略。
 
-## 前置准备
+## 前置准备 {: #prerequisites data-alias="s-c0aa16a"}
 
 - 一台已安装 Docker 与 `docker compose` 插件的 Linux 主机（建议内存 ≥ 2 GB，可用磁盘 ≥ 10 GB）。
 - 若尚未安装 Docker，可执行：
@@ -23,7 +23,7 @@ curl -fsSL https://get.docker.com | bash -s docker --mirror Aliyun
 systemctl enable --now docker
 ```
 
-## 第 1 步：创建项目目录与数据库密码文件
+## 第 1 步：创建项目目录与数据库密码文件 {: #create-project-and-passwords data-alias="s-909a661"}
 
 新建独立目录 `/opt/kodbox`，并在 `db.env` 中设置你的强密码（请将示例密码替换为随机字符串）：
 
@@ -37,7 +37,7 @@ MYSQL_PASSWORD=ChangeMe_KodBox_2026!
 EOF
 ```
 
-## 第 2 步：编写 compose.yml 并启动服务
+## 第 2 步：编写 compose.yml 并启动服务 {: #start-compose data-alias="s-014db47"}
 
 在 `/opt/kodbox/compose.yml` 中写入以下配置（使用官方镜像与推荐的 `READ-COMMITTED` 事务隔离级别，避免高并发锁表）：
 
@@ -89,14 +89,14 @@ docker compose ps
 
 当 `app`、`db`、`redis` 三个服务状态均显示 `Up`（运行中）时，服务已启动完毕。
 
-## 第 3 步：完成浏览器初始化向导
+## 第 3 步：完成浏览器初始化向导 {: #setup-wizard data-alias="s-899d982"}
 
 1. 在浏览器中打开 `http://<你的服务器IP>:8080/`。
 2. **环境检测**：确认所有必需扩展均为绿色通过，点击下一步。
 3. **数据库与缓存配置**：由于 `compose.yml` 已自动注入环境变量，页面会自动填充 MariaDB 与 Redis 连接参数；若需手动核对，请确保数据库类型为 **MySQL / MariaDB**（切勿在高并发场景下退回 SQLite）、主机为 `db`、缓存类型为 **Redis**（主机为 `redis`）。
 4. **设置管理员账号**：设置超级管理员账号与强密码，点击完成即可进入 KodBox 云桌面。
 
-## 验证体验是否成功（Success Check）
+## 验证体验是否成功（Success Check） {: #verify data-alias="s-2f1a2ff"}
 
 完成以下三项操作，确认你的 KodBox 已正常工作：
 
@@ -104,7 +104,7 @@ docker compose ps
 - **持久化验证**：检查宿主机 `/opt/kodbox/site/data/files/` 目录已生成数据文件，且 `/opt/kodbox/db/` 目录非空。
 - **后台自检**：点击右上角头像进入 **后台管理 → 概览**，确认系统运行状态正常、数据库与 Redis 缓存均为已连接状态。
 
-## 接下来做什么
+## 接下来做什么 {: #next-steps data-alias="s-6cb8241"}
 
 1. **上线配置 HTTPS 与域名**：参考 [HTTPS 反向代理与非标准端口配置](/setup/reverse-proxy/)。
 2. **部署在线 Office 编辑**：参考 [OnlyOffice 组件部署与集成](/setup/office/)。

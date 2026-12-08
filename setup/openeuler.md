@@ -6,18 +6,18 @@ description: 在 OpenEuler 22.03 LTS 上从零安装 Nginx、PHP、MySQL 与 kod
 
 <div id="openeuler" class="tab-pane fade in active" markdown="1">
 
-## 概述
+## 概述 {: #overview data-alias="s-9a377ae"}
 
 OpenEuler（openEuler，欧拉操作系统）是华为开源的服务器 Linux 发行版，与 CentOS/RHEL 兼容，适合部署可道云。
 
-### 软件版本
+### 软件版本 {: #software-versions data-alias="s-5a24344"}
 
 - **nginx** 1.21
 - **php** 8.0
 - **MySQL** 8.0
 - **redis** 4.0
 
-### 安装依赖环境
+### 安装依赖环境 {: #install-dependencies data-alias="s-7ea5553"}
 
 以下命令安装 Nginx、PHP、MySQL、Redis 及缩略图生成所需的 ImageMagick、ffmpeg：
 
@@ -32,7 +32,7 @@ systemctl start nginx php-fpm mysqld redis
 yum install ImageMagick ffmpeg
 ```
 
-#### (可选)编译安装 ImageMagick
+#### (可选)编译安装 ImageMagick {: #build-imagemagick data-alias="s-88e26fb"}
 
 > 提示：
 >
@@ -63,7 +63,7 @@ ldconfig
 identify --version
 ```
 
-### NGINX
+### NGINX {: #nginx}
 
 `/etc/nginx/nginx.conf`需要注意的配置
 
@@ -95,7 +95,7 @@ location ~ [^/]\.php(/|$) {
 
 [Nginx 配置说明](/setup/nginx/)
 
-### PHP
+### PHP {: #php}
 
 配置参数调整
 
@@ -127,7 +127,7 @@ chown -R root:nginx /var/lib/php
 systemctl restart php-fpm
 ```
 
-### MySQL
+### MySQL {: #mysql}
 
 这里需要使用 MySQL 命令行界面创建`KodBox`所使用的数据库用户和数据库。首次登录时，`KodBox`将创建数据库表。
 
@@ -146,7 +146,7 @@ GRANT ALL PRIVILEGES ON kodbox.* TO 'username'@'localhost';
 FLUSH PRIVILEGES;
 ```
 
-### Redis
+### Redis {: #redis}
 
 由于系统默认不包含`php-redis`扩展，这里需要手动编译，执行
 
@@ -172,7 +172,7 @@ echo "extension=redis.so" > /etc/php.d/20-redis.ini
 systemctl restart php-fpm
 ```
 
-#### 安装 KodBox
+#### 安装 KodBox {: #install-kodbox data-alias="s-fcb0101"}
 
 关闭selinux
 

@@ -47,7 +47,7 @@ test('all generated pages, assets, search and API validation',async t=>{
   const service=await serve();t.after(service.stop);
   for(const doc of index){const r=await fetch(service.url+doc.url);assert.equal(r.status,200,doc.url);const html=await r.text();assert.ok(html.includes('编辑此页'));assert.ok(html.includes(editPrefix));}
   const home=await fetch(service.url+'/').then(r=>r.text());assert.match(home,/您想了解什么/);assert.match(home,/id="hero-form"/);assert.doesNotMatch(home,/class="sidebar"/);
-  const article=await fetch(service.url+'/setup/docker/').then(r=>r.text());assert.match(article,/<h2 id=/);assert.match(article,/<pre><code/);assert.doesNotMatch(article,/markdown="1"|\{: \.important|更多文档/);assert.match(article,/src="\/ui\/app\.js"/);assert.match(article,/<a class="h3" href="#4其他问题" title="4\.其他问题">4\.其他问题<\/a><a class="h4" href="#自定义容器网络及-ip-段" title="自定义容器网络及 IP 段">自定义容器网络及 IP 段<\/a>/);
+  const article=await fetch(service.url+'/setup/docker/').then(r=>r.text());assert.match(article,/<h2 id=/);assert.match(article,/<pre><code/);assert.doesNotMatch(article,/markdown="1"|\{: \.important|更多文档/);assert.match(article,/src="\/ui\/app\.js"/);assert.match(article,/<a class="h3" href="#advanced-setup" title="4\.其他问题">4\.其他问题<\/a><a class="h4" href="#custom-network" title="自定义容器网络及 IP 段">自定义容器网络及 IP 段<\/a>/);
   assert.equal((await fetch(service.url+'/setup/docker',{redirect:'manual'})).status,308);
   assert.equal((await fetch(service.url+'/not-a-real-page/')).status,404);
   const image=await fetch(service.url+'/user/images/1.1-1.png');assert.equal(image.status,200);assert.equal(image.headers.get('content-type'),'image/png');
@@ -123,8 +123,9 @@ test('legacy rendering, homepage images and publication exclusions',async t=>{
     ['https://doc.kodcloud.com/v2/', '开发'], ['https://kodcloud.com/', '官网'],
   ]);
   const login = await page('/user/1/');
-  assert.match(login, /<h2 id="11-登录">登录<\/h2>/);
-  assert.match(login, /href="#11-登录" title="登录">登录<\/a>/);
+  assert.match(login, /id="s-[a-f0-9]{7}" data-heading-id="sign-in"/);
+  assert.match(login, /id="11-登录" data-heading-id="sign-in"><\/span>\s*<h2 id="sign-in">登录<a class="heading-link" href="#sign-in"[^>]*><\/a><\/h2>/);
+  assert.match(login, /href="#sign-in" title="登录">登录<\/a>/);
   for (const section of ['admin', 'user']) {
     const overview = await page(`/${section}/`);
     assert.doesNotMatch(overview.match(/<article>([\s\S]*?)<\/article>/)[1], /<img\b|配图说明/);
@@ -159,7 +160,7 @@ test('homepage stays in sync with the original landing template',async()=>{
   assert.equal(changed.match(download)?.[1],'https://example.invalid/new-download');
   assert.equal((changed.match(/class="topic-image"/g)||[]).length,5);
   assert.doesNotMatch(changed,/onclick=|\{%/);
-  assert.match(home,/href="\/user\/3\.5\/#352-外链分享"/);
+  assert.match(home,/href="\/user\/3\.5\/#public-links"/);
   assert.match(home,/href="\/admin\/dingtalk\/"/);
   const app=await readFile(new URL('../public/app.js',import.meta.url),'utf8');
   assert.match(app,/#search-section option/);

@@ -9,18 +9,18 @@ description: 在 CentOS 7.9 上从零安装 Nginx、PHP、MySQL 与 kodbox 的�
 > CentOS 7 已停止官方维护，新项目建议选用 Ubuntu 26.04、openEuler 或 teamOS。
 {: .important}
 
-## 概述
+## 概述 {: #overview data-alias="s-9a377ae"}
 
 本文介绍如何在 **CentOS 7.9 最小安装系统** 上部署 **KodBox**。CentOS 是基于 Red Hat 的 Linux 发行版，适合服务器环境。
 
-### 软件版本
+### 软件版本 {: #software-versions data-alias="s-5a24344"}
 
 - **nginx** 1.22
 - **php** 7.4
 - **MySQL** 8.0
 - **redis** 6.2
 
-### NGINX
+### NGINX {: #nginx}
 
 Nginx 是高性能 Web 服务器。请参考 [nginx 官网教程](https://nginx.org/en/linux_packages.html#RHEL-CentOS) 添加稳定版 yum 源并安装：
 
@@ -77,7 +77,7 @@ location ~ [^/]\.php(/|$) {
 
 [Nginx 配置说明](/setup/nginx/)
 
-### PHP
+### PHP {: #php}
 
 下面安装的是 PHP 7.4。该分支已停止官方支持，且 CentOS 7 本身已结束维护，只适合对照旧环境。新部署请换用仍在维护的系统，并安装 PHP 8.3 或 8.4，见 [PHP 分支](/setup/environment/#php-branches)。
 
@@ -123,7 +123,7 @@ sed -i \
 systemctl restart php-fpm
 ```
 
-### MySQL
+### MySQL {: #mysql}
 
 [安装参考](https://linuxize.com/post/install-mysql-on-centos-7/)
 
@@ -165,7 +165,7 @@ GRANT ALL PRIVILEGES ON kodbox.* TO 'username'@'localhost';
 FLUSH PRIVILEGES;
 ```
 
-### [Redis](https://linuxize.com/post/how-to-install-and-configure-redis-on-centos-7/)
+### [Redis](https://linuxize.com/post/how-to-install-and-configure-redis-on-centos-7/) {: #redis}
 
 ```bash
 yum-config-manager --enable remi
@@ -173,7 +173,7 @@ yum install redis
 systemctl enable redis && systemctl start redis
 ```
 
-#### 安装 KodBox
+#### 安装 KodBox {: #install-kodbox data-alias="s-fcb0101"}
 
 关闭 SELinux（Linux 安全模块，可能阻止 Nginx 访问文件）：
 
