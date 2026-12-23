@@ -18,6 +18,7 @@ description: "企业防火墙与内网隔离部署必备的 KodBox 全套服务�
 | **MariaDB / MySQL** | `3306` | TCP | KodBox → 数据库 | **严禁对公网开放** | 仅限 Docker 内网或业务内网安全组互通 |
 | **Redis** | `6379` | TCP | KodBox → Redis | **严禁对公网开放** | 建议仅 Docker 内部网络可达，如跨机必须设置强密码 |
 | **OnlyOffice / KodOffice** | `8001`（容器内 `80`） | TCP (HTTP/WS) | 反向代理 → OnlyOffice；KodBox ↔ OnlyOffice 双向回调 | **否**（推荐通过 `/office/` 二级目录复用 443） | 独立域名部署时仅开放 HTTPS 443/8443，勿裸露 8001 |
+| **imaginary 封面生成** | `9000` | TCP (HTTP) | KodBox → imaginary | **否**（仅本机或内网） | 与自建 MinIO 默认端口相同，同机部署时请错开宿主机映射 |
 | **Milvus 向量数据库（aiRag）** | `19530`（API）/ `9091`（监控） | TCP (gRPC/HTTP) | KodBox AI 插件 → Milvus | **严禁对公网开放** | 仅部署 AI RAG 知识库时需要 |
 | **Samba（SMB/CIFS）** | `445` / `139` | TCP | 局域网终端 → teamOS / SMB 宿主 | **严禁对公网开放** | 仅限企业局域网或 VPN 内访问 |
 | **FTP / FTPS** | `21` + 被动端口段（如 `39000-40000`） | TCP | KodBox ↔ 外部 FTP 存储 | 按需限定源 IP | 仅在挂载外部 FTP 存储时放行出站 |

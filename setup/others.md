@@ -35,7 +35,7 @@ $config['cache']['redis']['auth'] = 'password';
 
 KodBox 支持 PSD、AI 等设计文件的在线预览，以及 PDF、视频文件的封面缩略图生成。
 
-实现这些功能需要安装 ImageMagick（图像处理）和 ffmpeg（音视频处理）。
+实现这些功能需要安装 ImageMagick（图像处理）和 ffmpeg（音视频处理）。若要进一步加速图片封面生成，可额外部署 [imaginary 封面生成组件](/setup/thumbnail/)。
 
 在 CentOS 7.9 上，安装方式为：
 

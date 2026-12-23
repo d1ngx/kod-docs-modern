@@ -108,5 +108,6 @@ docker compose ps
 
 1. **上线配置 HTTPS 与域名**：参考 [HTTPS 反向代理与非标准端口配置](/setup/reverse-proxy/)。
 2. **部署在线 Office 编辑**：参考 [OnlyOffice 组件部署与集成](/setup/office/)。
-3. **理解存储与去重原理**：阅读 [虚拟文件系统与存储托管原理](/concepts/storage-architecture/)，在正式导入海量数据前规划好存储策略。
-4. **分发给团队同事**：将 [终端用户快速入门](/user/quickstart/) 发给普通员工，无需让他们看部署手册。
+3. **加速文件封面生成**：在默认 Docker 编排中加入 imaginary，见 [Docker Compose 部署示例](/setup/docker/) 与 [封面生成组件](/setup/thumbnail/)。
+4. **理解存储与去重原理**：阅读 [虚拟文件系统与存储托管原理](/concepts/storage-architecture/)，在正式导入海量数据前规划好存储策略。
+5. **分发给团队同事**：将 [终端用户快速入门](/user/quickstart/) 发给普通员工，无需让他们看部署手册。

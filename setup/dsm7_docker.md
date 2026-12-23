@@ -103,4 +103,6 @@ services:
 点击**配置插件** - **检测服务器**，验证解析服务运行正常。
 
   ![onlyoffice](/setup/images/onlyoffice.png)
+
+如需加速图片封面，可按 [封面生成组件 imaginary](/setup/thumbnail/) 另外部署，并在 **文件封面生成** 插件中填写 imaginary 地址。群晖上若 imaginary 与 KodBox 不在同一 Compose 网络，请使用宿主机内网 IP，不要填容器内的 `127.0.0.1`。
 </div>

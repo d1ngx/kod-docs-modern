@@ -3,8 +3,8 @@ title: "Docker环境可道云网盘的安装示例"
 type: how-to
 edition: ["开源版", "企业版"]
 minVersion: "1.70"
-keywords: ["Docker", "容器", "Docker Compose", "MariaDB", "Redis", "kodcloud/kodbox", "NFS", "CIFS"]
-description: "用 Docker Compose 在 Linux 上部署 KodBox（含 MariaDB、Redis、HTTPS、NFS/CIFS 与龙芯架构配置）。"
+keywords: ["Docker", "容器", "Docker Compose", "MariaDB", "Redis", "imaginary", "kodcloud/kodbox", "NFS", "CIFS"]
+description: "用 Docker Compose 在 Linux 上部署 KodBox（含 MariaDB、Redis、imaginary 封面服务、HTTPS、NFS/CIFS 与龙芯架构配置）。"
 ---
 
 本指南提供 Linux 环境下使用 Docker Compose 部署 KodBox 的完整参考模板。如果你是首次搭建或计划用于生产环境，请先阅读 [1. 规划部署](/setup/planning/)；群晖、铁威马、Unraid 等 NAS 用户请配合 [Docker 与 NAS 宿主机目录权限指南](/setup/nas-permissions/)；需要配置非标端口或 CDN 反代请参见 [HTTPS 反向代理与非标准端口配置](/setup/reverse-proxy/)。
@@ -32,7 +32,7 @@ docker compose ls
 
 ```text
 NAME                STATUS              CONFIG FILES
-docker-compose      running(3)          /kodbox/docker-compose.yaml
+docker-compose      running(4)          /kodbox/compose.yml
 ```
 
 > 提示：
@@ -101,6 +101,16 @@ docker-compose      running(3)          /kodbox/docker-compose.yaml
     redis:
       image: redis:alpine
       restart: always
+
+    imaginary:
+      image: registry.cn-hangzhou.aliyuncs.com/kodcloud/imaginary
+      restart: always
+      tmpfs:
+        - /tmp:size=1024m
+      command: >
+        -enable-url-source
+        -concurrency 15
+        -max-allowed-resolution 500
   ```
 
   若拉取镜像较慢，可改用阿里云容器镜像地址：
@@ -140,6 +150,16 @@ docker-compose      running(3)          /kodbox/docker-compose.yaml
     redis:
       image: registry.cn-hangzhou.aliyuncs.com/kodcloud/redis:alpine
       restart: always
+
+    imaginary:
+      image: registry.cn-hangzhou.aliyuncs.com/kodcloud/imaginary
+      restart: always
+      tmpfs:
+        - /tmp:size=1024m
+      command: >
+        -enable-url-source
+        -concurrency 15
+        -max-allowed-resolution 500
   ```
 
 > 增加自定义mysql配置：
@@ -156,12 +176,13 @@ docker compose up -d
 
 ```text
 Creating network "kodbox_default" with the default driver
-Creating kodbox_redis_1 ... done
-Creating kodbox_db_1    ... done
-Creating kodbox_app_1   ... done
+Creating kodbox_redis_1     ... done
+Creating kodbox_db_1        ... done
+Creating kodbox_imaginary_1 ... done
+Creating kodbox_app_1       ... done
 ```
 
-用 `docker ps` 列出正在运行的容器，正常情况下可以看到 3 个容器（应用、数据库、Redis）：
+用 `docker ps` 列出正在运行的容器，正常情况下可以看到 4 个容器（应用、数据库、Redis、imaginary）：
 
 ```bash
 docker ps
@@ -170,10 +191,11 @@ docker ps
 示例输出：
 
 ```text
-CONTAINER ID   IMAGE             COMMAND                  CREATED              STATUS              PORTS                          NAMES
-f596f5b00305   kodcloud/kodbox   "/entrypoint.sh /usr…"   About a minute ago   Up About a minute   0.0.0.0:80->80/tcp, 9000/tcp   kodbox_app_1
-5f94f6d1aabb   mariadb           "docker-entrypoint.s…"   About a minute ago   Up About a minute   3306/tcp                       kodbox_db_1
-e6296b23fb0a   redis:alpine      "docker-entrypoint.s…"   About a minute ago   Up About a minute   6379/tcp                       kodbox_redis_1
+CONTAINER ID   IMAGE                                                         COMMAND                  CREATED              STATUS              PORTS                          NAMES
+f596f5b00305   kodcloud/kodbox                                               "/entrypoint.sh /usr…"   About a minute ago   Up About a minute   0.0.0.0:80->80/tcp, 9000/tcp   kodbox_app_1
+5f94f6d1aabb   mariadb                                                       "docker-entrypoint.s…"   About a minute ago   Up About a minute   3306/tcp                       kodbox_db_1
+e6296b23fb0a   redis:alpine                                                  "docker-entrypoint.s…"   About a minute ago   Up About a minute   6379/tcp                       kodbox_redis_1
+a1b2c3d4e5f6   registry.cn-hangzhou.aliyuncs.com/kodcloud/imaginary          "/usr/local/bin/imag…"   About a minute ago   Up About a minute   9000/tcp                       kodbox_imaginary_1
 ```
 
 如需停止并移除所有容器（数据仍保留在挂载目录中）：
@@ -185,12 +207,14 @@ docker compose down
 示例输出：
 
 ```text
-Stopping kodbox_app_1   ... done
-Stopping kodbox_db_1    ... done
-Stopping kodbox_redis_1 ... done
-Removing kodbox_app_1   ... done
-Removing kodbox_db_1    ... done
-Removing kodbox_redis_1 ... done
+Stopping kodbox_app_1       ... done
+Stopping kodbox_imaginary_1 ... done
+Stopping kodbox_db_1        ... done
+Stopping kodbox_redis_1     ... done
+Removing kodbox_app_1       ... done
+Removing kodbox_imaginary_1 ... done
+Removing kodbox_db_1        ... done
+Removing kodbox_redis_1     ... done
 Removing network kodbox_default
 ```
 
@@ -200,7 +224,7 @@ Removing network kodbox_default
 docker compose up -d
 ```
 
-根据`docker-compose.yml`文件中配置的映射端口，访问 [安装向导](./start.md) 进行系统初始化。
+根据 `compose.yml` 中配置的映射端口，访问 [安装向导](/setup/start/) 进行系统初始化。初始化完成后，进入 **后台管理 → 插件中心 → 文件封面生成**，将服务方式切换为 **Imaginary**，服务地址填写 `http://imaginary:9000`，再点击 **连接测试**。KodBox 与 imaginary 在同一 Compose 网络中，请使用服务名，不要填 `127.0.0.1`。详细参数见 [封面生成组件 imaginary](/setup/thumbnail/)。
 
 ### 3. 配置 HTTPS 证书 {: #https-certificates data-alias="s-ac6e374"}
 
@@ -264,19 +288,16 @@ mv xxx.pem fullchain.pem
 mv xxx.key privkey.pem
 ```
 
-在 HTTP 版 `docker-compose.yml` 中增加证书目录映射 `/etc/kodbox/ssl:/etc/nginx/ssl`；容器检测到证书文件后会自动启用 HTTPS 配置。
+在 HTTP 版 `compose.yml` 中增加证书目录映射 `/etc/kodbox/ssl:/etc/nginx/ssl`；容器检测到证书文件后会自动启用 HTTPS 配置。
 
 ```bash
-mkdir kodbox && cd kodbox
-vim docker-compose.yaml
+vim compose.yml
 ```
 
 ```yaml
-version: '3.5'
-
 services:
   db:
-    image: mariadb:10.6
+    image: mariadb:lts
     restart: always
     command: --transaction-isolation=READ-COMMITTED --log-bin=binlog --binlog-format=ROW
     volumes:
@@ -292,7 +313,7 @@ services:
     image: kodcloud/kodbox
     restart: always
     ports:
-      - 443:443                      #左边80是使用端口，可以修改
+      - 443:443                      #左边443是宿主机 HTTPS 端口，可以修改
     volumes:
       - "/etc/kodbox/ssl:/etc/nginx/ssl"  #左边配置主机证书目录
       - "./site:/var/www/html"      #./site是站点目录位置，可以修改
@@ -308,6 +329,16 @@ services:
   redis:
     image: redis:alpine
     restart: always
+
+  imaginary:
+    image: registry.cn-hangzhou.aliyuncs.com/kodcloud/imaginary
+    restart: always
+    tmpfs:
+      - /tmp:size=1024m
+    command: >
+      -enable-url-source
+      -concurrency 15
+      -max-allowed-resolution 500
 ```
 
 然后进入项目目录，执行`docker compose up -d`命令启动
@@ -319,11 +350,9 @@ services:
 参考[provide-static-ip-to-docker-containers-via-docker-compose](https://stackoverflow.com/questions/39493490)
 
 ```yaml
-version: '3.5'
-
 services:
   db:
-    image: mariadb:10.6
+    image: mariadb:lts
     restart: always
     command: --transaction-isolation=READ-COMMITTED --log-bin=binlog --binlog-format=ROW
     volumes:
@@ -364,6 +393,19 @@ services:
       vpcbr:
         ipv4_address: 10.5.0.7
 
+  imaginary:
+    image: registry.cn-hangzhou.aliyuncs.com/kodcloud/imaginary
+    restart: always
+    tmpfs:
+      - /tmp:size=1024m
+    command: >
+      -enable-url-source
+      -concurrency 15
+      -max-allowed-resolution 500
+    networks:
+      vpcbr:
+        ipv4_address: 10.5.0.8
+
 networks:
   vpcbr:
     driver: bridge
@@ -381,11 +423,9 @@ networks:
 > - 启动后需赋予容器对挂载目录的读写权限`docker exec -it kodbox-app-1 chown -R nginx:nginx /mnt/nfs`
 
 ```yaml
-version: '3.5'
-
 services:
   db:
-    image: mariadb:10.6
+    image: mariadb:lts
     restart: always
     command: --transaction-isolation=READ-COMMITTED --log-bin=binlog --binlog-format=ROW
     volumes:
@@ -418,6 +458,16 @@ services:
     image: redis:alpine
     restart: always
 
+  imaginary:
+    image: registry.cn-hangzhou.aliyuncs.com/kodcloud/imaginary
+    restart: always
+    tmpfs:
+      - /tmp:size=1024m
+    command: >
+      -enable-url-source
+      -concurrency 15
+      -max-allowed-resolution 500
+
 volumes:
   nfs_mount:
     driver_opts:
@@ -443,11 +493,9 @@ volumes:
 ```
 
 ```yaml
-version: '3.5'
-
 services:
   db:
-    image: mariadb:10.6
+    image: mariadb:lts
     restart: always
     command: --transaction-isolation=READ-COMMITTED --log-bin=binlog --binlog-format=ROW
     volumes:
@@ -481,6 +529,16 @@ services:
   redis:
     image: redis:alpine
     restart: always
+
+  imaginary:
+    image: registry.cn-hangzhou.aliyuncs.com/kodcloud/imaginary
+    restart: always
+    tmpfs:
+      - /tmp:size=1024m
+    command: >
+      -enable-url-source
+      -concurrency 15
+      -max-allowed-resolution 500
 
 volumes:
   cifs_mount:
@@ -555,6 +613,16 @@ volumes:
     redis:
       image: lcr.loongnix.cn/library/redis:8.8.1-alpine
       restart: always
+
+    imaginary:
+      image: registry.cn-hangzhou.aliyuncs.com/kodcloud/imaginary:loongarch64
+      restart: always
+      tmpfs:
+        - /tmp:size=1024m
+      command: >
+        -enable-url-source
+        -concurrency 15
+        -max-allowed-resolution 500
   ```
 
 进入项目目录，执行`docker-compose up -d`启动命令，会自动拉取容器并运行。

@@ -7,7 +7,6 @@ redirect_from:
   - /setup/docker_win/
   - /setup/bt_win/
   - /setup/xampp/
-  - /setup/thumbnail/
   - /setup/psd_win/
 description: "可道云 KodBox 私有化部署总览：按「1. 规划部署 → 2. 选择部署方式 → 3. 上线必做」三步完成生产级搭建。"
 ---
@@ -24,7 +23,7 @@ description: "可道云 KodBox 私有化部署总览：按「1. 规划部署 →
 
 1. **第一步：规划部署** — 先阅读 [规划部署](/setup/planning/)，确定部署形态（Docker / teamOS / 传统 LNMP）、数据库选型（避免 SQLite 高并发锁库）与硬件资源预算。
 2. **第二步：部署到服务器** — 优先使用容器部署，或在传统环境/NAS 上按对应指南落地主程序。
-3. **第三步：上线必做** — 配置 [HTTPS 反向代理与非标准端口](/setup/reverse-proxy/)、核对 [Docker 与 NAS 宿主机权限](/setup/nas-permissions/)、按需接入 [OnlyOffice 在线编辑](/setup/office/)，并制定 [备份与容灾 SOP](/operations/backup-migration/)。
+3. **第三步：上线必做** — 配置 [HTTPS 反向代理与非标准端口](/setup/reverse-proxy/)、核对 [Docker 与 NAS 宿主机权限](/setup/nas-permissions/)、按需接入 [OnlyOffice 在线编辑](/setup/office/) 与 [封面生成组件 imaginary](/setup/thumbnail/)，并制定 [备份与容灾 SOP](/operations/backup-migration/)。
 
 ## 按部署形态选择指南 {: #choose-deployment data-alias="s-5b81816"}
 

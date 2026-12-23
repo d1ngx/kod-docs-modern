@@ -110,6 +110,8 @@ setup:
       path: /setup/reverse-proxy/
     - title: OnlyOffice 部署、安全集成与排错
       path: /setup/office/
+    - title: 封面生成组件（imaginary）
+      path: /setup/thumbnail/
 - sectiontitle: TeamOS 一体化安装
   section:
     - title: 概览

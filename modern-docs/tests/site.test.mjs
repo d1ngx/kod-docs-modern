@@ -132,10 +132,14 @@ test('legacy rendering, homepage images and publication exclusions',async t=>{
   }
   const plugins = await page('/admin/5.1/');
   assert.match(plugins, /<h1 class="doc-title">插件列表<\/h1>/);
-  for (const slug of ['docker_win', 'bt_win', 'xampp', 'office_win', 'thumbnail', 'psd_win']) {
+  for (const slug of ['docker_win', 'bt_win', 'xampp', 'office_win', 'psd_win']) {
     assert.match(await page(`/setup/${slug}/`), /http-equiv="refresh"/);
     assert.ok(!index.some(d => d.url === `/setup/${slug}/`));
   }
+  const thumbnail = await page('/setup/thumbnail/');
+  assert.match(thumbnail, /<h1 class="doc-title">封面预览组件安装 - imaginary<\/h1>/);
+  assert.match(thumbnail, /src="\/setup\/images\/imaginary\.png"/);
+  assert.ok(index.some(d => d.url === '/setup/thumbnail/'));
   const sitemap=await page('/sitemap.xml'),llms=await page('/llms.txt');
   for(const slug of ['5.2','5.3','check','configuration','oss']){
     const url=`/setup/${slug}/`;

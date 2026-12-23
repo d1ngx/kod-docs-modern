@@ -83,6 +83,7 @@ keywords: 群晖, DSM7, nas, spk
 
 ![ffmpeg2](../images/dsm/ffmpeg.png){:width="650px"}
 - 安装完成后，在可道云后台 -> 文件封面生成&视频转码，修改`ffmpeg`调用地址为`/var/packages/ffmpeg6/target/bin/ffmpeg`，这里先**保存**，然后进行**连接测试**，通过即正常。
+- 若要加速图片封面生成，可额外部署 [imaginary 封面生成组件](/setup/thumbnail/)，并在同一插件中切换到 Imaginary 服务。
 
 ![ffmpeg2](../images/dsm/ffmpeg2.png)
 

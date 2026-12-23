@@ -121,4 +121,5 @@ Cloudflare R2 兼容标准 S3 协议，但与普通 Cloudflare API Token 不同�
 
 - 选型对照：[存储策略选型总表](/admin/storage-matrix/)
 - 后台存储切换与迁移：[4.1 存储管理](/admin/4.1/)
+- 对象存储封面加速：[封面生成组件 imaginary](/setup/thumbnail/)
 - 报错字典：[告警与报错字典](/operations/error-dictionary/)

@@ -29,6 +29,7 @@ export const CASES = [
   { q: 'OnlyOffice 提示文档安全令牌的格式不正确怎么修复？', expect: ['/setup/office/', '/operations/error-dictionary/'] },
   { q: 'OnlyOffice 和 KodBox 同机部署检测失败或 HTTPS 混合内容白屏怎么解决？', expect: ['/setup/office/', '/operations/error-dictionary/'] },
   { q: 'OnlyOffice 编辑保存后立即下载读到旧内容怎么办？', expect: ['/setup/office/'] },
+  { q: '如何用 Docker 部署 imaginary 加速 KodBox 封面和缩略图生成？', expect: ['/setup/thumbnail/'] },
   { q: '为什么在 KodBox 删除文件后 S3 或 OSS 对象存储里没有立即删除？', expect: ['/concepts/storage-architecture/'] },
   { q: '宿主机直接挂载目录和托管存储有什么区别？会影响 Synology Drive 同步吗？', expect: ['/concepts/storage-architecture/'] },
   { q: '系统角色、部门权限、文档权限和外链分享冲突时哪个优先级高？', expect: ['/concepts/permissions-model/'] },

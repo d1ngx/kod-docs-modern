@@ -42,7 +42,7 @@ services:
     image: registry.cn-hangzhou.aliyuncs.com/kodcloud/onlyoffice:10.0.0.1
     pull_policy: never
     container_name: kodoffice
-    restart: unless-stopped
+    restart: always
     ports:
       - "${OFFICE_PORT:-8001}:80"
     environment:

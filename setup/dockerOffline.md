@@ -63,10 +63,12 @@ Docker version 20.10.19, build d85ef84
 ```bash
 docker pull kodcloud/kodbox
 docker pull redis:alpine
-docker pull mariadb:10.6
+docker pull mariadb:lts
+docker pull registry.cn-hangzhou.aliyuncs.com/kodcloud/imaginary
 docker save -o kodbox.tar kodcloud/kodbox
 docker save -o redis.tar redis:alpine
-docker save -o mariadb.tar mariadb
+docker save -o mariadb.tar mariadb:lts
+docker save -o imaginary.tar registry.cn-hangzhou.aliyuncs.com/kodcloud/imaginary
 ```
 
 将 tar 包上传到离线服务器 A，执行导入命令：
@@ -75,9 +77,10 @@ docker save -o mariadb.tar mariadb
 docker load -i kodbox.tar
 docker load -i redis.tar
 docker load -i mariadb.tar
+docker load -i imaginary.tar
 ```
 
-导入完成后，执行 `docker images` 应能看到 `kodbox`、`redis` 和 `mariadb` 三个镜像。
+导入完成后，执行 `docker images` 应能看到 `kodbox`、`redis`、`mariadb` 和 `imaginary` 四个镜像。
 
 ### HTTP 方式快速启动 {: #quick-start-http data-alias="s-08c3f28"}
 
@@ -108,11 +111,9 @@ docker load -i mariadb.tar
   ```
 
   ```yaml
-  version: '3.5'
-
   services:
     db:
-      image: mariadb:10.6
+      image: mariadb:lts
       restart: always
       command: --transaction-isolation=READ-COMMITTED --log-bin=binlog --binlog-format=ROW
       volumes:
@@ -144,6 +145,16 @@ docker load -i mariadb.tar
     redis:
       image: redis:alpine
       restart: always
+
+    imaginary:
+      image: registry.cn-hangzhou.aliyuncs.com/kodcloud/imaginary
+      restart: always
+      tmpfs:
+        - /tmp:size=1024m
+      command: >
+        -enable-url-source
+        -concurrency 15
+        -max-allowed-resolution 500
   ```
 
 进入项目目录，执行 `docker compose up -d` 启动服务。离线环境不会重新拉取镜像，直接使用已导入的本地镜像创建容器：
@@ -156,12 +167,13 @@ docker compose up -d
 
 ```text
 Creating network "kodbox_default" with the default driver
-Creating kodbox_redis_1 ... done
-Creating kodbox_db_1    ... done
-Creating kodbox_app_1   ... done
+Creating kodbox_redis_1     ... done
+Creating kodbox_db_1        ... done
+Creating kodbox_imaginary_1 ... done
+Creating kodbox_app_1       ... done
 ```
 
-列出docker容器，可以看到3个容器正在运行
+列出docker容器，可以看到4个容器正在运行
 
 ```bash
 docker ps
@@ -170,10 +182,11 @@ docker ps
 示例输出：
 
 ```text
-CONTAINER ID   IMAGE             COMMAND                  CREATED              STATUS              PORTS                          NAMES
-f596f5b00305   kodcloud/kodbox   "/entrypoint.sh /usr…"   About a minute ago   Up About a minute   0.0.0.0:80->80/tcp, 9000/tcp   kodbox_app_1
-5f94f6d1aabb   mariadb           "docker-entrypoint.s…"   About a minute ago   Up About a minute   3306/tcp                       kodbox_db_1
-e6296b23fb0a   redis:alpine      "docker-entrypoint.s…"   About a minute ago   Up About a minute   6379/tcp                       kodbox_redis_1
+CONTAINER ID   IMAGE                                                         COMMAND                  CREATED              STATUS              PORTS                          NAMES
+f596f5b00305   kodcloud/kodbox                                               "/entrypoint.sh /usr…"   About a minute ago   Up About a minute   0.0.0.0:80->80/tcp, 9000/tcp   kodbox_app_1
+5f94f6d1aabb   mariadb                                                       "docker-entrypoint.s…"   About a minute ago   Up About a minute   3306/tcp                       kodbox_db_1
+e6296b23fb0a   redis:alpine                                                  "docker-entrypoint.s…"   About a minute ago   Up About a minute   6379/tcp                       kodbox_redis_1
+a1b2c3d4e5f6   registry.cn-hangzhou.aliyuncs.com/kodcloud/imaginary          "/usr/local/bin/imag…"   About a minute ago   Up About a minute   9000/tcp                       kodbox_imaginary_1
 ```
 
 如果需要停止服务
@@ -185,12 +198,14 @@ docker compose down
 示例输出：
 
 ```text
-Stopping kodbox_app_1   ... done
-Stopping kodbox_db_1    ... done
-Stopping kodbox_redis_1 ... done
-Removing kodbox_app_1   ... done
-Removing kodbox_db_1    ... done
-Removing kodbox_redis_1 ... done
+Stopping kodbox_app_1       ... done
+Stopping kodbox_imaginary_1 ... done
+Stopping kodbox_db_1        ... done
+Stopping kodbox_redis_1     ... done
+Removing kodbox_app_1       ... done
+Removing kodbox_imaginary_1 ... done
+Removing kodbox_db_1        ... done
+Removing kodbox_redis_1     ... done
 Removing network kodbox_default
 ```
 
@@ -200,6 +215,6 @@ Removing network kodbox_default
 docker compose up -d
 ```
 
-然后访问 KodBox 安装向导，完成系统初始化。
+然后访问 KodBox 安装向导，完成系统初始化。初始化完成后，在 **文件封面生成** 插件中将服务方式切换为 **Imaginary**，服务地址填写 `http://imaginary:9000`。
 
 </div>
